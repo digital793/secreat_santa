@@ -69,7 +69,10 @@ $gift = setting('gift_date');
         <?php if (!$regOpen): ?><div class="alert err">Registration is currently closed.</div><?php endif; ?>
         <label>Your name<input name="name" required value="<?= e($_POST['name'] ?? '') ?>" autocomplete="name"></label>
       <?php endif; ?>
-      <label>Email<input type="email" name="email" required placeholder="you@<?= e(allowed_domain() ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"></label>
+      <?php $dom = allowed_domain(); ?>
+      <label>Work email<input type="email" name="email" required placeholder="you@<?= e($dom ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"
+        <?php if ($dom): ?>pattern="[^@\s]+@<?= e(preg_quote($dom, '/')) ?>" title="Use your @<?= e($dom) ?> email"<?php endif; ?>>
+        <?php if ($dom && $mode === 'register'): ?><small class="hint">Only @<?= e($dom) ?> emails can register.</small><?php endif; ?></label>
       <label>Password<input type="password" name="password" required autocomplete="<?= $mode === 'register' ? 'new-password' : 'current-password' ?>"></label>
       <button class="btn primary glow"><?= $mode === 'register' ? '🎁 Create my account' : '✨ Enter the workshop' ?></button>
     </form>

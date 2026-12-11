@@ -254,3 +254,5 @@ h2 .h-ic{width:1em;height:1em;color:var(--muted);margin-right:.35rem;vertical-al
 }
 /* no sticky hover lift on touch screens */
 @media (hover:none){.pcard:hover,.chip:hover,.btn.primary:hover{transform:none}.pcard:hover .pimg .photo{transform:none}}
+
+label .hint{display:block;margin-top:.35rem;font-size:.75rem;color:var(--muted)}
