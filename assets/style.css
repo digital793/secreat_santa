@@ -205,3 +205,52 @@ h2 .h-ic{width:1em;height:1em;color:var(--muted);margin-right:.35rem;vertical-al
 .ph-icon{z-index:1;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:24px;background:#ffffff26;border:1px solid #ffffff40;color:#fff;backdrop-filter:blur(4px)}
 .ph-icon .ic{width:46%;height:46%;stroke-width:1.4}
 .dph{background:linear-gradient(135deg,#ffffff22,#ffffff0a);border:1px solid var(--line)}
+
+/* ===== phones (≤ 600px) ===== */
+@media (max-width:600px){
+  body{font-size:15px}
+  .topnav{top:8px;margin:8px 8px 0;padding:.5rem .6rem;gap:.4rem;border-radius:16px}
+  .brand{font-size:1rem;gap:.35rem}.brand-mark{width:28px;height:28px;border-radius:8px}
+  .links{gap:.1rem}.links a{padding:.55rem .65rem}.links a .ic{width:1.25em;height:1.25em}
+  .me{gap:.4rem}.me .avatar{width:30px;height:30px;font-size:.75rem}.me .btn.sm{padding:.45rem .6rem;font-size:.78rem}
+  .container{padding:1rem .75rem 3rem}
+  .container>section,.grid-2>section{padding:1.1rem;border-radius:16px}
+  .welcome{padding:.6rem 0 1rem!important}
+  h2{font-size:1.15rem}
+  .row-between{flex-wrap:wrap}
+  /* countdown: 4 equal boxes that always fit */
+  .countdown{gap:.4rem}.countdown>div{flex:1;min-width:0;padding:.7rem .2rem;border-radius:14px}
+  .countdown b{font-size:clamp(1.5rem,8vw,2.2rem)}.countdown span{font-size:.6rem;letter-spacing:.08em}
+  .countdown.sm>div{padding:.45rem .2rem}.countdown.sm b{font-size:1.3rem}
+  .cd-label{letter-spacing:.12em;font-size:.75rem}
+  /* products: two per row */
+  .pgrid,.pgrid.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .pbody{padding:.6rem .65rem .75rem}.pbody h4{font-size:.85rem}.prow b{font-size:.9rem}
+  .wish-btn{width:34px;height:34px;font-size:1.1rem;top:6px;right:6px}
+  .tag{top:7px;left:7px;font-size:.62rem}
+  .ph-icon{border-radius:16px}
+  /* store */
+  .store-hero h1{font-size:1.7rem}.cart-bubble{position:fixed;right:14px;bottom:18px;z-index:40;padding:.75rem 1.1rem;font-size:1rem}
+  .chips{margin-left:-.75rem;margin-right:-.75rem;padding-left:.75rem;padding-right:.75rem;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+  .chip{padding:.5rem .85rem}
+  .drawer{width:100vw;border-radius:0}
+  /* admin */
+  .stats{grid-template-columns:repeat(2,1fr);gap:.6rem}.stat{padding:.9rem}.stat b{font-size:1.7rem}
+  .row .btn,.row form{flex:1}.row form .btn{width:100%}
+  .pairs li{grid-template-columns:1fr auto;row-gap:.2rem}.pairs .arrow{display:none}
+  .pairs .giftee{grid-column:1/-1;text-align:left}.pairs .masked{justify-self:start}
+  .spoiler .pairs-head{flex-wrap:wrap;gap:.5rem}
+  td,th{padding:.5rem .45rem}
+  /* auth + misc */
+  .auth-wrap{padding:1.2rem .9rem;gap:1rem;min-height:auto}.auth-card{padding:1.4rem}
+  .gift-3d{transform:scale(.8)}
+  .present{transform:scale(.85);transform-origin:top center}
+  .toast{left:12px;right:12px;transform:none;bottom:14px;text-align:center}
+  @keyframes toast{from{opacity:0;transform:translateY(30px)}}
+  input,select{font-size:16px} /* stops iOS zooming into fields */
+}
+@media (max-width:380px){
+  .brand-text{display:none}
+}
+/* no sticky hover lift on touch screens */
+@media (hover:none){.pcard:hover,.chip:hover,.btn.primary:hover{transform:none}.pcard:hover .pimg .photo{transform:none}}

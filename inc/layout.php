@@ -10,7 +10,7 @@ function page_head(string $title, array $user, string $active): void {
 </head><body>
 <canvas id="snow"></canvas><div class="aurora"></div>
 <nav class="topnav glass">
-  <a class="brand" href="dashboard.php"><span class="brand-mark"><?= icon('gift') ?></span><span>Secret</span>Santa</a>
+  <a class="brand" href="dashboard.php"><span class="brand-mark"><?= icon('gift') ?></span><span class="brand-text"><span>Secret</span>Santa</span></a>
   <div class="links">
     <a href="dashboard.php" class="<?= $active==='dash'?'active':'' ?>"><?= icon('home') ?> <span>Dashboard</span></a>
     <a href="wishlist.php" class="<?= $active==='wish'?'active':'' ?>"><?= icon('bag') ?> <span>Wish Store</span></a>
