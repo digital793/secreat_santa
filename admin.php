@@ -88,10 +88,11 @@ page_head('Admin', $me, 'admin');
 <section class="welcome"><h1>🛠️ <span class="grad">Santa's Control Room</span></h1></section>
 
 <div class="stats">
-  <div class="glass stat"><b><?= count($users) ?></b><span>Users</span></div>
-  <div class="glass stat"><b><?= count($active) ?></b><span>Active</span></div>
+  <?php $withWishes = count(array_filter($active, fn($u) => $u['wc'] > 0)); ?>
+  <div class="glass stat"><b><?= count($users) ?></b><span>Total users</span></div>
+  <div class="glass stat"><b><?= count($active) ?></b><span>Active participants</span></div>
+  <div class="glass stat"><b><?= $withWishes ?>/<?= count($active) ?></b><span>Made a wishlist</span></div>
   <div class="glass stat"><b><?= $assigned ?></b><span>Assigned pairs</span></div>
-  <div class="glass stat"><b><?= is_revealed() ? '🔓' : '🔒' ?></b><span><?= is_revealed() ? 'Revealed' : 'Hidden' ?></span></div>
 </div>
 
 <?php if ($assigned && $unassigned): ?>
@@ -139,7 +140,7 @@ page_head('Admin', $me, 'admin');
 </div>
 
 <section class="glass" id="users">
-  <h2>👥 User Management</h2>
+  <h2>👥 User Management <span class="pill"><?= count($users) ?> users · <?= count($active) ?> active</span></h2>
   <form method="post" class="inline-form"><?= csrf_field() ?><input type="hidden" name="action" value="add_user"><input type="hidden" name="tab" value="users">
     <input name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required>
     <input name="password" placeholder="Temp password" required minlength="6"><button class="btn primary">+ Add user</button>
