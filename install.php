@@ -52,7 +52,7 @@ $hasAdmin = (int)$pdo->query('SELECT COUNT(*) FROM users WHERE is_admin = 1')->f
 $msg = '';
 if (!$hasAdmin && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? ''); $email = strtolower(trim($_POST['email'] ?? '')); $pw = $_POST['password'] ?? '';
-    if ($name && filter_var($email, FILTER_VALIDATE_EMAIL) && strlen($pw) >= 8) {
+    if ($name && filter_var($email, FILTER_VALIDATE_EMAIL) && email_allowed($email) && strlen($pw) >= 8) {
         $pdo->prepare('INSERT INTO users (name,email,password_hash,is_admin) VALUES (?,?,?,1)')
             ->execute([$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
         if (!setting('gift_date')) set_setting('gift_date', date('Y') . '-12-25T10:00');

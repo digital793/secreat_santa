@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$regOpen) $error = 'Registration is closed by the admin.';
         elseif (mb_strlen($name) < 2) $error = 'Please enter your name.';
         elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Please enter a valid email.';
+        elseif (!email_allowed($email)) $error = 'Please use your @' . allowed_domain() . ' email.';
         elseif (strlen($pw) < 6) $error = 'Password must be at least 6 characters.';
         else {
             $st = db()->prepare('SELECT id FROM users WHERE email = ?'); $st->execute([$email]);
@@ -32,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $st = db()->prepare('SELECT * FROM users WHERE email = ?'); $st->execute([$email]);
         $u = $st->fetch();
-        if ($u && password_verify($pw, $u['password_hash'])) {
+        if (!email_allowed($email)) $error = 'Only @' . allowed_domain() . ' accounts can log in.';
+        elseif ($u && password_verify($pw, $u['password_hash'])) {
             if (!$u['active']) $error = 'Your account is disabled. Contact the admin.';
             else { session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id']; header('Location: dashboard.php'); exit; }
         } else $error = 'Wrong email or password.';
@@ -67,7 +69,7 @@ $gift = setting('gift_date');
         <?php if (!$regOpen): ?><div class="alert err">Registration is currently closed.</div><?php endif; ?>
         <label>Your name<input name="name" required value="<?= e($_POST['name'] ?? '') ?>" autocomplete="name"></label>
       <?php endif; ?>
-      <label>Email<input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"></label>
+      <label>Email<input type="email" name="email" required placeholder="you@<?= e(allowed_domain() ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"></label>
       <label>Password<input type="password" name="password" required autocomplete="<?= $mode === 'register' ? 'new-password' : 'current-password' ?>"></label>
       <button class="btn primary glow"><?= $mode === 'register' ? '🎁 Create my account' : '✨ Enter the workshop' ?></button>
     </form>

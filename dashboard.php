@@ -14,7 +14,7 @@ function wishlist_of(int $uid): array {
 $giftDate   = setting('gift_date');
 $revealDate = setting('reveal_date');
 $revealed   = is_revealed();
-$publicLists = setting('public_wishlists', '1') === '1';
+$isAdmin = !empty($me['is_admin']);
 
 $st = db()->prepare('SELECT a.receiver_id, u.name FROM assignments a JOIN users u ON u.id = a.receiver_id WHERE a.giver_id = ?');
 $st->execute([$me['id']]);
@@ -105,12 +105,12 @@ page_head('Dashboard', $me, 'dash');
           <span class="pname"><?= e($u['name']) ?><?= $u['id'] == $me['id'] ? ' <em>(you)</em>' : '' ?></span>
           <span class="pill"><?= (int)$u['wc'] ?> wishes</span>
         </summary>
-        <?php if ($publicLists || $revealed || $u['id'] == $me['id']):
+        <?php if ($isAdmin || $u['id'] == $me['id']):
             $ul = wishlist_of((int)$u['id']); ?>
           <?php if ($ul): ?><div class="pgrid compact">
             <?php foreach ($ul as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], false, false, (int)$w['priority']); ?>
           </div><?php else: ?><p class="muted small">No wishes yet.</p><?php endif; ?>
-        <?php else: ?><p class="muted small"><?= icon('lock','inline') ?> Wishlists are private until the reveal.</p><?php endif; ?>
+        <?php else: ?><p class="muted small"><?= icon('lock','inline') ?> Only the admin can see other people's wishlists.</p><?php endif; ?>
       </details>
     <?php endforeach; ?>
   </div>

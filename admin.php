@@ -48,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             case 'add_user':
                 $name = trim($_POST['name'] ?? ''); $email = strtolower(trim($_POST['email'] ?? '')); $pw = $_POST['password'] ?? '';
                 if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pw) < 6) throw new RuntimeException('Name, valid email and 6+ char password required.');
+                if (!email_allowed($email)) throw new RuntimeException('Only @' . allowed_domain() . ' emails can be added.');
                 $pdo->prepare('INSERT INTO users (name,email,password_hash) VALUES (?,?,?)')->execute([$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
                 flash("User $name added."); break;
             case 'toggle_active':
@@ -104,7 +105,6 @@ page_head('Admin', $me, 'admin');
       <label>🎁 Gift day<input type="datetime-local" name="gift_date" value="<?= e($toLocal(setting('gift_date'))) ?>" required></label>
       <label>🔓 Reveal giftee names at<input type="datetime-local" name="reveal_date" value="<?= e($toLocal(setting('reveal_date'))) ?>" required></label>
       <label class="check"><input type="checkbox" name="registration_open" <?= setting('registration_open','1')==='1'?'checked':'' ?>> Allow new registrations</label>
-      <label class="check"><input type="checkbox" name="public_wishlists" <?= setting('public_wishlists','1')==='1'?'checked':'' ?>> Everyone can see all wishlists (before reveal)</label>
       <button class="btn primary">Save settings</button>
     </form>
     <form method="post" onsubmit="return confirm('Reveal all names right now?')"><?= csrf_field() ?><input type="hidden" name="action" value="reveal_now">

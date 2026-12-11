@@ -89,3 +89,13 @@ function initials(string $name): string {
     $p = preg_split('/\s+/', trim($name));
     return strtoupper(mb_substr($p[0] ?? '?', 0, 1) . (isset($p[1]) ? mb_substr($p[1], 0, 1) : ''));
 }
+
+/** Only company emails may register or log in. Set 'allowed_email_domain' in config.php ('' = allow any). */
+function allowed_domain(): string {
+    global $CONFIG;
+    return strtolower(trim((string)($CONFIG['allowed_email_domain'] ?? 'cloutgency.com'), " @"));
+}
+function email_allowed(string $email): bool {
+    $d = allowed_domain();
+    return $d === '' || str_ends_with(strtolower($email), '@' . $d);
+}

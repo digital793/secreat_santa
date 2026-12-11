@@ -9,5 +9,7 @@ return [
     'app_name' => 'Secret Santa',
     'timezone' => 'Asia/Kolkata',  // all gift/reveal times use this zone
     // Secret key used once by install.php — change it before running the installer.
+    // Only emails on this domain can sign up / log in ('' allows any email).
+    'allowed_email_domain' => 'cloutgency.com',
     'install_key' => 'change-this-install-key',
 ];
