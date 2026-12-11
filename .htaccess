@@ -1,0 +1,19 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Block direct access to config, includes and repo files
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/?(inc|\.git)(/|$)
+
+# Force HTTPS (Hostinger provides free SSL)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "same-origin"
+</IfModule>

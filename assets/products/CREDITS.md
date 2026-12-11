@@ -1,0 +1,203 @@
+# Product photo credits
+
+Stock photos from Openverse (Creative Commons). Items not listed were AI-generated.
+
+- ty3: "Architecture BlueWater. Rubiks Cube" by JOHN K THORNE (CC0 1.0) https://www.flickr.com/photos/89918055@N05/53793065329
+- ty4: "Quadcopter drone" by None (CC0 1.0) https://www.rawpixel.com/image/3286694/free-photo-image-drone-adventure-aircraft
+- ty5: "A must have toy" by Henry Söderlund (BY 2.0) https://www.flickr.com/photos/46563758@N04/52453606711
+- ty6: "Let's Fly a Kite" by Thank You (23 Millions+) views (BY 2.0) https://www.flickr.com/photos/34128007@N04/52449155718
+- ty7: "New Bot Day! “Blaster T-1000” is merchandise based on Terminator 2: Judgement Day. His whole torso can hinge forward to fire a missile? This 1991 toy robot makes no sense but is a great villain in an “all cops are bastards” way." by Joe Crawford (artlung) (BY 2.0) https://www.flickr.com/photos/37996599088@N01/51818716421
+- ty8: "Fidget spinner" by illustir (BY 2.0) https://www.flickr.com/photos/12505664@N00/53434078162
+- gm1: "Pictorial Board and Dice Game (sugoroku): The Warlike Spiritlate during 19th–early 20th century print in high resolution by Ogata Gekko." by Free Public Domain Illustrations by rawpixel (BY 2.0) https://www.flickr.com/photos/153584064@N07/51912243582
+- gm2: "A Most Dangerous Game" by A Guy Named Nyal (BY-SA 2.0) https://www.flickr.com/photos/189326381@N08/51900312743
+- gm3: "game controller / console / handheld" by kevintan86 (PDM 1.0) https://www.flickr.com/photos/190418491@N02/51387774388
+- gm4: "Intricate wooden chess set arranged on a patterned fabric surface during a contemplative afternoon game" by nenadstojkovicart (BY 2.0) https://www.flickr.com/photos/202846129@N03/54583255467
+- gm5: "Mini-Jet Found Near Milky Way's Supermassive Black Hole" by NASA Hubble (BY 2.0) https://www.flickr.com/photos/144614754@N02/51745989027
+- gm6: "Darts Dartboard" by Skitter Photo (CC0 1.0) https://stocksnap.io/photo/darts-dartboard-VEU1RODNF5
+- gm7: "How Video Game Console Devices are Used by their Users in the United States" by WePC.com (BY 2.0) https://www.flickr.com/photos/154918400@N05/42698579632
+- gm8: "First Baptist Church, Salem, Mass." by Salem State Archives and Special Collections (BY 2.0) https://www.flickr.com/photos/68317878@N04/51984796158
+- td1: "OCF 2022 Teddy Bear Water Fest" by dsgetch (BY 2.0) https://www.flickr.com/photos/66136677@N00/52331873989
+- td2: "パンダーゼット" by out of ideas (BY-SA 2.0) https://www.flickr.com/photos/89984297@N00/147359774
+- td3: "Happy &Nyappy, the twins" by Craia (BY-ND 2.0) https://www.flickr.com/photos/27846766@N05/25936396721
+- td4: "DSC_5361: a woman standing behind a display of stuffed animals" by PattayaPatrol (BY-SA 2.0) https://www.flickr.com/photos/194424926@N05/54062936085
+- td7: "Fortune Cat Leo" by chooyutshing (PDM 1.0) https://www.flickr.com/photos/25802865@N08/55018586434
+- td8: "Jurassic Park vs Alien" by cogdogblog (CC0 1.0) https://www.flickr.com/photos/37996646802@N01/54696450935
+- ch1: "Black Box - Spotlight On" by Welcome to Switzerland backstage! (BY 2.0) https://www.flickr.com/photos/70981241@N00/52584884847
+- ch2: "Free dark chocolate bar photo" by None (CC0 1.0) https://www.rawpixel.com/image/5920475/photo-image-public-domain-chocolate-free
+- ch3: "Love power. Stop from wrong actions." by Orphy's corner (CC0 1.0) https://www.flickr.com/photos/154553893@N05/52741194084
+- ch4: "It's a Marshmallow World..." by Javcon117* (BY-SA 2.0) https://www.flickr.com/photos/27346873@N04/51592755524
+- ch6: "Chocolate santa 🎅" by Rikky_Satin (BY 2.0) https://www.flickr.com/photos/95163690@N07/52577299368
+- ch7: "Barbapapa glass" by charcoal soul (BY-ND 2.0) https://www.flickr.com/photos/65737797@N00/53543767967
+- ch8: "assorted chocolate red velvet and peanut butter cake truffles on a white plate with some blue ribbon" by Berries.com (BY 2.0) https://www.flickr.com/photos/126560659@N06/15963728157
+- fd1: "assorted champagne cocktails colored orange red and yellow on a wood table with champagne and cocktail flavored dipped strawberries and salted caramels with blue and gold ribbon and confetti" by Berries.com (BY 2.0) https://www.flickr.com/photos/126560659@N06/16147583961
+- fd2: "Cookies Tins" by Pexels (CC0 1.0) https://stocksnap.io/photo/cookies-tins-4IYZVZD5T1
+- fd3: "Free walnut shell photo" by None (CC0 1.0) https://www.rawpixel.com/image/5902163/photo-image-public-domain-plant-fruit
+- fd4: "Coffee Beans Bag" by nick.amoscato (BY 2.0) https://www.flickr.com/photos/91374488@N07/51821619175
+- fd5: "Three Sisters, Burslem" by Nigel Shuttleworth (BY-ND 2.0) https://www.flickr.com/photos/63929192@N07/52492484169
+- fd6: "Candy Cane and Santa ( Shorter Version) Christmas Light Up Vintage Blow Molded Lawn Decor, distributed by SunHill, Candy Cane re-design Circa 1991-1992 by MiMo, Mike Mozart." by JeepersMedia (BY 2.0) https://www.flickr.com/photos/39160147@N03/52458405013
+- fd7: "Donut Box" by nick.amoscato (BY 2.0) https://www.flickr.com/photos/91374488@N07/51884532108
+- fd8: "Big Honey Jar" by Alabama Extension (CC0 1.0) https://www.flickr.com/photos/184594136@N08/51330848773
+- fd9: "Hello Cupcake.... The happy Secret Service" by jurvetson (BY 2.0) https://www.flickr.com/photos/44124348109@N01/25389057224
+- fd10: "DSC_8302: a man standing in front of a table filled with lots of food" by PattayaPatrol (BY-SA 2.0) https://www.flickr.com/photos/194424926@N05/54275269330
+- tc1: "Fairphone+True+Wireless+Earbuds+with+Charging+Case" by Fairphone (BY-SA 2.0) https://www.flickr.com/photos/60295192@N08/51548822927
+- tc2: "AstellnKer Bluetooth Speaker ACRO BE100" by TheBetterDay (BY-ND 2.0) https://www.flickr.com/photos/94977883@N08/51768143354
+- tc3: "Track your steps with the UP watchface for @pebble w/ @jawbone http://bit.ly/upforpebble #pebble #jawbone #smartwatch #watchface #up #upsystem #fitnesstracker #activitytracker" by netzkobold (BY-SA 2.0) https://www.flickr.com/photos/59308757@N00/15391279986
+- tc4: "ROMOSS Fast Charging Power Bank 10000 Battery" by TheBetterDay (BY-ND 2.0) https://www.flickr.com/photos/94977883@N08/52397499097
+- tc5: "Blackistone Lighthouse" by scott1346 (BY 2.0) https://www.flickr.com/photos/42549779@N06/51973523648
+- tc6: "I Was the Victim of a Senseless Drive-by iPhone Makeover" by Billy Quinn 1954 (BY-SA 2.0) https://www.flickr.com/photos/9453335@N02/52702473238
+- tc7: "Mechanical keyboard" by phithanhviet (BY 2.0) https://www.flickr.com/photos/99146016@N07/52309916271
+- tc8: "Triumph Daytona 675 motorcycle" by Matthew Paul Argall (BY 2.0) https://www.flickr.com/photos/79157069@N03/40799647621
+- hm1: "Final pour for these 8 ounce candy cane scented candles. $10 a piece if your interested." by tadt3 (BY-ND 2.0) https://www.flickr.com/photos/37178815@N03/15227959740
+- hm2: "Bread Fairy: Light Fixtures #12" by claralieu (BY 2.0) https://www.flickr.com/photos/189561381@N07/51781955398
+- hm3: "Rena: Interior Decorator" by Bennilover (BY-ND 2.0) https://www.flickr.com/photos/75885098@N05/52553789244
+- hm4: "1927 ad for decorative wall clocks" by quinet (BY 2.0) https://www.flickr.com/photos/91994044@N00/51912326969
+- hm5: "succulent potted plant on the patio IMG_0165" by el cajon yacht club (BY 2.0) https://www.flickr.com/photos/60944636@N00/52293327173
+- hm6: "The Silver Ball Kings Hill. Reflective Silver Ball. (Snow Globe) Art Work Sculptures." by JOHN K THORNE (CC0 1.0) https://www.flickr.com/photos/89918055@N05/52565656573
+- hm7: "DSC_0083" by ilya_ktsn (BY 2.0) https://www.flickr.com/photos/62313790@N00/15520610684
+- bk1: "Stack of books and stationery (ca. 1891–1941) drawing in high resolution by Leo Gestel. Original from The Rijksmuseum. Digitally enhanced by rawpixel." by Free Public Domain Illustrations by rawpixel (BY 2.0) https://www.flickr.com/photos/153584064@N07/51915030408
+- bk2: "Skizzenbuch, 1870 by ludwig metz" by None (CC0 1.0) https://www.rawpixel.com/image/18952272/skizzenbuch-1870-ludwig-metz
+- bk3: "Paint Painting" by Lia Leslie (CC0 1.0) https://stocksnap.io/photo/paint-painting-4LB01GZ7EL
+- bk4: "point of fountain pen (in explore)" by yawning hunter (BY 2.0) https://www.flickr.com/photos/192679240@N05/52502237054
+- bk5: "Bus Ryder comic book (cover) promoting the new Orange County Transit District, 1976" by Orange County Archives (BY 2.0) https://www.flickr.com/photos/30346812@N07/51898519294
+- bk6: "Domain Seo" by Serpstat (CC0 1.0) https://stocksnap.io/photo/domain-seo-KIJQ4DNA7K
+- fn2: "The Lava Lamp, after Harry Willson Watrous" by Mike Licht, NotionsCapital.com (BY 2.0) https://www.flickr.com/photos/9106303@N05/16972763012
+- fn4: "Chicago Illinois - Retro Parking Night Neon Sign - Park" by Onasill - Bill Badzo - 149 Million Views - Thank Y (PDM 1.0) https://www.flickr.com/photos/7156765@N05/51616208730
+- fn5: "Jellyfish-5214" by Barta IV (BY 2.0) https://www.flickr.com/photos/98640399@N08/21550441309
+- fn6: "NGC 1514 (Crystal Ball Nebula), Taurus" by rudykokich (PDM 1.0) https://www.flickr.com/photos/140097441@N02/51524803192
+- fn7: "240905110508" by jjes84 (BY 2.0) https://www.flickr.com/photos/37779177@N03/54396369391
+- fn8: "Slinky" by Nicholas Garofalo (CC0 1.0) https://wordpress.org/photos/photo/90620ed2b2/
+- sp1: "Camp Nou - Barcelona" by Will Palmer (BY 2.0) https://www.flickr.com/photos/91181411@N00/147769390
+- sp2: "Extended puppy pose on yoga mat. A young woman stretching" by Ivan Radic (BY 2.0) https://www.flickr.com/photos/26344495@N05/51287191909
+- sp3: "Free badminton racket shuttlecock image" by None (CC0 1.0) https://www.rawpixel.com/image/5914299/image-public-domain-shadow-blue
+- sp4: "Splash for Trash 2021" by Greenville, NC (PDM 1.0) https://www.flickr.com/photos/156869144@N02/51352658621
+- sp5: "Dumbbell" by ₡ґǘșϯγ Ɗᶏ Ⱪᶅṏⱳդ (CC0 1.0) https://www.flickr.com/photos/148598741@N02/51960984380
+- sp6: "Cricket bat of shots at SIXES" by Matt From London (BY 2.0) https://www.flickr.com/photos/57868312@N00/54186110307
+- jw1: "Navajo Silver Bracelets - Lone Mountain turquoise cabochons - Wheelwright Museum of the American Indian Santa Fe New Mexico" by watts_photos (BY 2.0) https://www.flickr.com/photos/126288307@N05/51990653349
+- jw2: "YELL 194574: pendant necklace" by YellowstoneNPS (PDM 1.0) https://www.flickr.com/photos/80223459@N05/51690664292
+- jw3: "Vintage Men's Wittnauer Electronic Digital Wrist Watch, Red LED Display, 14k Gold Electroplate Bezel, Circa 1970s" by France1978 (BY 2.0) https://www.flickr.com/photos/51764518@N02/27763170581
+- jw4: "Earrings Jewelry" by Petar Petkovski (CC0 1.0) https://stocksnap.io/photo/earrings-jewelry-VHYI45MIFN
+- jw5: "Diamond ring by Pam Strunk" by OregonDOT (BY 2.0) https://www.flickr.com/photos/28364885@N02/36430574503
+- jw6: "sunglasses" by susanjanegolding (BY 2.0) https://www.flickr.com/photos/67936502@N00/48020118071
+- ty2: "Toy Car Pumpkin Landscape" by dsgetch (BY 2.0) https://www.flickr.com/photos/66136677@N00/51710405725
+- td5: "2022-03-06_15-44-20_ILCE-6500_DSC15880_Kiri_DxO" by miguel.discart (BY-SA 2.0) https://www.flickr.com/photos/69506664@N06/51993576508
+- td6: "Time To Play" by Lisa Zins (BY 2.0) https://www.flickr.com/photos/94846844@N04/52380088097
+- ch5: "Out of the Chocolate Box" by Violetta Raine (BY 2.0) https://www.flickr.com/photos/152387690@N07/53563221664
+- fn3: "Free magician's hat wand image" by None (CC0 1.0) https://www.rawpixel.com/image/5925546/photo-image-white-background-public-domain-black
+- hm8: "2 NEW Fall Potpourri Blends by #HerbalTreasuresOfHickoryHollowGarden: Rose-Lavender Sunny Sunflower-Spice It's always fun to try new potpourri and tea blends from your own garden! As a longtime #herbalist I've studied herbs, #aromatherapy, and used th" by BeckyCortino (BY 2.0) https://www.flickr.com/photos/48638551@N03/15411158251
+- fn1: "Bangkok night light #sonya6300 #sonya6000 #sony6500 #sigma1835 #MC11 #sonyalpha #sonypicture #sony #explore #travel #sonyshooter #justgoshoot #sonyalphagang #sonyimages #sonyphotogallery #adobelightroom #sigmalens #sigmaimage #sonyalphauniverse #clubson" by edwardquizon (BY 2.0) https://www.flickr.com/photos/145078281@N04/33376960602
+- ty2: "Tamiya Monster Beetle with TV camera! 1" by Elsie esq. (BY 2.0) https://www.flickr.com/photos/61132483@N00/143002843
+- ty3: "Rubik's Cube Collection" by Scarygami (BY-SA 2.0) https://www.flickr.com/photos/9294749@N03/4032144165
+- ty5: "Yo-yo toy png sticker, object" by None (CC0 1.0) https://www.rawpixel.com/image/6538244/png-sticker-public-domain
+- ty7: "Toy Robot, large" by Images George Rex (BY-SA 2.0) https://www.flickr.com/photos/36692623@N06/5677072988
+- ty8: "Lego Technic Fidget Spinner" by dluders (BY-SA 2.0) https://www.flickr.com/photos/42988571@N08/34647464451
+- gm1: "'Cannonade' board game produced 1916" by Archives New Zealand (BY 2.0) https://www.flickr.com/photos/35759981@N08/14837134351
+- gm2: "Playing Card Queen of Spades" by aquarian_insight (BY-SA 2.0) https://www.flickr.com/photos/83430952@N07/13716779785
+- gm5: "bumble bee (also a jigsaw puzzle )" by uhuru1701 (BY-SA 2.0) https://www.flickr.com/photos/7540965@N05/2248426467
+- gm7: "Xbox 360 Gamepad Controller Dpad, Joystick and Buttons Macro" by qubodup (BY 2.0) https://www.flickr.com/photos/21051491@N02/15270260579
+- gm8: "Game Night" by steakpinball (BY 2.0) https://www.flickr.com/photos/60588258@N00/2218263444
+- td1: "Crying boy with his teddy bear in a sandbox" by simpleinsomnia (BY 2.0) https://www.flickr.com/photos/95329455@N02/14004810757
+- td4: "Making a bunny plush...BECAUSE I CAN. #sewawesome" by ohmeaghan (BY 2.0) https://www.flickr.com/photos/38482926@N00/7542394140
+- td5: "Red Penguin Plush Toy For Dogs" by DogLab (BY 2.0) https://www.flickr.com/photos/156497139@N02/46744200794
+- td6: "Caught Reading" by John-Morgan (BY 2.0) https://www.flickr.com/photos/24742305@N00/6475675533
+- ch3: "Chocolate Gift Boxes. Chocolate fair" by FreePhoto.cc (CC0 1.0) https://www.flickr.com/photos/137455566@N08/25350467594
+- ch5: "Country Cottage - July 2011 - Chocolate Box Cottage" by Gareth1953 All Right Now (BY 2.0) https://www.flickr.com/photos/40837632@N05/5894739865
+- ch6: "Chocolate santa 🎅" by Rikky_Satin (BY 2.0) https://www.flickr.com/photos/95163690@N07/52577299368
+- ch7: "more chocolate" by Suedehead (BY-SA 2.0) https://www.flickr.com/photos/95384278@N00/5712924451
+- fd4: "Coffee Beans" by Umer Shabib (BY 2.0) https://www.flickr.com/photos/8896706@N05/6149598235
+- fd5: "Tea for two" by naama (BY-SA 2.0) https://www.flickr.com/photos/83676844@N00/24497360
+- fd9: "brown sugar cupcakes" by shimelle (BY 2.0) https://www.flickr.com/photos/56728994@N00/249112510
+- fn1: "DSC_0434" by lambatofa (BY 2.0) https://www.flickr.com/photos/77588404@N00/3275454250
+- fn2: "Hemitrichia, Lava Lamp Slime Mold_2014-07-01-12.21.16 ZS PMax" by Sam Droege (PDM 1.0) https://www.flickr.com/photos/54563451@N08/14367791348
+- fn4: "Payday Loans Neon Sign" by rinkjustice (BY 2.0) https://www.flickr.com/photos/88244638@N00/4069633895
+- fn5: "Shedd Aquarium Fish Tank" by InternetGeekGirl (BY-ND 2.0) https://www.flickr.com/photos/7543584@N08/1139091512
+- fn6: "Crystal Ball" by Jeffrey Beall (BY-SA 2.0) https://www.flickr.com/photos/31437555@N00/8476744869
+- fn7: "16th Avenue Spring Promos!" by seanmcgrath (BY 2.0) https://www.flickr.com/photos/52798669@N00/3417924604
+- hm2: "Fairy lights" by solarisgirl (BY-SA 2.0) https://www.flickr.com/photos/7252160@N04/11976189644
+- hm8: "aroma diffuser" by hirotomo (BY-SA 2.0) https://www.flickr.com/photos/80438038@N00/4128320052
+- jw2: "Felt pendant necklace 'Plum' (back)" by Studio Paars (BY 2.0) https://www.flickr.com/photos/50908446@N04/10379681354
+- jw4: "My Three Point Helix Spiral Earring" by JayPhillips (BY 2.0) https://www.flickr.com/photos/14858094@N00/2482328976
+- jw5: "engagement ring" by jumpyjodes (BY 2.0) https://www.flickr.com/photos/24649496@N00/81208845
+- jw6: "The Sunglasses" by Tobyotter (BY 2.0) https://www.flickr.com/photos/78428166@N00/7993768362
+- sp1: "Soccer ball" by shawnzrossi (BY 2.0) https://www.flickr.com/photos/19517696@N00/1217925851
+- sp4: "water bottle" by Muffet (BY 2.0) https://www.flickr.com/photos/53133240@N00/542497582
+- sp6: "google cricket bat & ball" by osde8info (BY-SA 2.0) https://www.flickr.com/photos/8764442@N07/2263239125
+- tc2: "tesco jabra bluetooth speaker" by osde8info (BY-SA 2.0) https://www.flickr.com/photos/8764442@N07/4526603240
+- tc5: "LED Strip, Detail" by nickjohnson (BY 2.0) https://www.flickr.com/photos/81102241@N00/5422935307
+- tc6: "card catalog phone stand" by cmatulewicz (BY-SA 2.0) https://www.flickr.com/photos/96884461@N00/73803094
+- tc8: "My Lomography Kickstarter Instant Camera Arrived" by Phillip Pessar (BY 2.0) https://www.flickr.com/photos/25955895@N03/15640794069
+- bk1: "Several thick hardcover books stacked on top of each other" by Horia Varlan (BY 2.0) https://www.flickr.com/photos/10361931@N06/4268152821
+- bk6: "Weekly Planner + Notebook 2007" by zone41 (BY-ND 2.0) https://www.flickr.com/photos/40611389@N00/257891594
+- fd1: "Fruit Cake" by suspectio@ (BY-SA 2.0) https://www.flickr.com/photos/26009803@N02/5461980872
+- of1: "Smart Alec Laptop Backpack from Tom Bihn - With Accessory Bags" by ~kate~ (BY 2.0) https://www.flickr.com/photos/36101698153@N01/3044657466
+- of2: "Laptop Stand, Experiment 1" by mandiberg (BY-SA 2.0) https://www.flickr.com/photos/42586873@N00/3801412611
+- of3: "Computer Mouse Isolated on White Background" by Trostle (BY 2.0) https://www.flickr.com/photos/42183150@N00/6848810640
+- of4: "Desk Organization" by Zayabibu (BY-ND 2.0) https://www.flickr.com/photos/44789731@N00/2462926430
+- of5: "Mini Business Card Holder" by Michael Kappel (BY-ND 2.0) https://www.flickr.com/photos/78779574@N00/6894029285
+- of6: "Spring Creek Coffee travel mug" by aaronparecki (BY 2.0) https://www.flickr.com/photos/10970592@N04/5033401089
+- of7: "Headphones" by matsuyuki (BY-SA 2.0) https://www.flickr.com/photos/12173213@N00/8503452992
+- of8: "My New Desk" by alexkerhead (BY 2.0) https://www.flickr.com/photos/26354629@N02/4130510266
+- of9: "qc2k2.ym.2002-08-15.081.network-cable-organizer-at-edge-of-NOC" by QuakeCon (BY 2.0) https://www.flickr.com/photos/55146159@N00/9435493626
+- of10: "A new red leather journal" by Mind on Fire Photography (BY 2.0) https://www.flickr.com/photos/55284268@N05/16206347585
+- of11: "New Look" by DeclanTM (BY 2.0) https://www.flickr.com/photos/36006949@N00/2300617935
+- of12: "hotel EDEN MAR | Superior Studio" by PortoBay Trade (BY-ND 2.0) https://www.flickr.com/photos/24001499@N03/4624882514
+- of13: "laptop sleeve" by prettytypewriters (BY-SA 2.0) https://www.flickr.com/photos/82706232@N00/2213062612
+- of14: "Second Belkin 7-port USB hub" by tawalker (BY 2.0) https://www.flickr.com/photos/30139045@N00/2348442090
+- of15: "SmartLuv iPhone Wireless Charger Stand" by TheBetterDay (BY-ND 2.0) https://www.flickr.com/photos/94977883@N08/51640374613
+- of16: "Apple Macbook Pro, Lacie Neil Poulton Speakers, IMG Lighting Desk Lamp" by imglighting (BY 2.0) https://www.flickr.com/photos/63001164@N02/5756031128
+- of17: "Silver ballpen / ballpoint pen close up on white background" by photosteve101 (BY 2.0) https://www.flickr.com/photos/42931449@N07/5417786279
+- of18: "Kindle covers" by Ant McNeill (BY-SA 2.0) https://www.flickr.com/photos/27361344@N08/6058475435
+- of19: "Office fan" by avlxyz (BY-SA 2.0) https://www.flickr.com/photos/10559879@N00/2048084977
+- of20: "Webcam" by MShades (BY 2.0) https://www.flickr.com/photos/23054755@N00/2404442122
+- et1: "Kanchipuram silk sareer" by రహ్మానుద్దీన్ (BY-SA 3.0) https://commons.wikimedia.org/w/index.php?curid=28903247
+- et2: "Cotton sarees" by krishnafashion147 (PDM 1.0) https://www.flickr.com/photos/166386235@N07/44101092642
+- et4: "Mundu Dhothi Veshti Kerala Style മുണ്ട്" by Pranchiyettan (BY-SA 3.0) https://commons.wikimedia.org/w/index.php?curid=26093187
+- et5: "Kurta - Mens" by Veera.sj (CC0 1.0) https://commons.wikimedia.org/w/index.php?curid=24920173
+- et6: "Top 6 Simple Yet Stylish Neck Designs For Kurtis" by metromela (BY-SA 2.0) https://www.flickr.com/photos/144459366@N03/32639972743
+- et9: "Kolhapuri Chappals in roadside shop in Kolhapur1" by सुबोध कुलकर्णी (BY-SA 4.0) https://commons.wikimedia.org/w/index.php?curid=158859003
+- et10: "cradle throne, ratnal" by nevil zaveri (thank you for 20+M views:) (BY 2.0) https://www.flickr.com/photos/43109416@N00/14992189738
+- et11: "Glass Bangles" by Supratim Ghosh (BY 2.0) https://www.flickr.com/photos/61996750@N00/5182403334
+- et12: "The original Nehru Jacket from Theen Moorthy bhavan, Delhi, India" by Sithara Koramparambil (CC0 1.0) https://wordpress.org/photos/photo/64652402ce/
+- cn1: "Masala Tea and South Indian Filter Coffee - Chennai Banana Leaf, Syndal" by avlxyz (BY-SA 2.0) https://www.flickr.com/photos/10559879@N00/359315633
+- cn2: "Filter coffee" by illustir (BY 2.0) https://www.flickr.com/photos/12505664@N00/10533616393
+- cn3: "Mysore pak" by Charles Haynes (BY-SA 2.0) https://commons.wikimedia.org/w/index.php?curid=8853772
+- cn4: "Murukku Maram (Tamil: முருக்கு மரம்)" by Dinesh Valke (BY-SA 2.0) https://www.flickr.com/photos/91314344@N00/454227254
+- cn6: "Tanjore Paintings - Big temple 01" by Ankushsamant (BY-SA 3.0) https://commons.wikimedia.org/w/index.php?curid=21128056
+- cn7: "Thanjavur doll" by Balaji.B Photography (PDM 1.0) https://www.flickr.com/photos/81073027@N00/29055440937
+- cn8: "" by arvindgrover (BY-SA 2.0) https://www.flickr.com/photos/60167034@N00/3167574331
+- cn9: "Palm leaf baskets at sunset. Mafia Island" by Mary Gillham Archive Project (BY 2.0) https://www.flickr.com/photos/139791896@N06/37651556561
+- cn10: "Fruit & Vegetables embroidery on a grocery bag" by cernaovec (BY-SA 2.0) https://www.flickr.com/photos/69599449@N05/21062463730
+- cn11: "South Indian filter coffee served in traditional stainless steel davara and tumbler at Rameshwaram Cafe in Bengaluru Airport, India" by Dev Jadiya (BY-SA 4.0) https://commons.wikimedia.org/wiki/Special:Redirect/page/203714482
+- cn12: "Kolam(Design)" by Kamala L (BY-SA 2.0) https://www.flickr.com/photos/50863590@N00/97131724
+- cn13: "Thinamani kadhir Magazine (தினமணி் கதிர்) Interview" by Elango. (BY 2.0) https://www.flickr.com/photos/77677314@N00/2354725125
+- cn14: "Earth Scents Candles" by Earth Scents Candles (BY 2.0) https://www.flickr.com/photos/89874311@N04/8169721665
+- cn15: "bottle and glass decoupage" by john bonham2 (BY-SA 2.0) https://www.flickr.com/photos/95205391@N05/8723937962
+- cn16: "Indian Sweet shop" by Shooz (BY-SA 2.0) https://www.flickr.com/photos/84381271@N00/3409159
+- cn17: "A painting at a kalamkari exhibition" by Anuradha Sengupta (BY 2.0) https://www.flickr.com/photos/10803027@N08/4183252713
+- cn18: "Surnoli dosa- Bangalore home-04 pic" by shruthi gaurav alva (BY-SA 4.0) https://commons.wikimedia.org/w/index.php?curid=103327427
+- ex1: "Freaking out #fiftyshadesofgrey #CinquentaTonsFilme #movie #secondtime #cinema #popcorn #pipoca #cinemark #50tonsdecinza" by Jan Lamour (BY-ND 2.0) https://www.flickr.com/photos/29003271@N00/15894258953
+- ex2: "Spa massage with Seaview" by Casa Velas Hotel (BY-SA 2.0) https://www.flickr.com/photos/38026792@N03/4172936045
+- ex3: "This is where i have been the past days" by Luz Adriana Villa A. (BY 2.0) https://www.flickr.com/photos/11599314@N00/2176886304
+- ex4: "Helios fine dining restaurant" by travelmemo.com (BY 2.0) https://www.flickr.com/photos/16253319@N00/22656783426
+- ex5: "food delivery" by GeorgeTan#2...INACTIVE NOW (PDM 1.0) https://www.flickr.com/photos/171425013@N02/48938466773
+- ex6: "bs-iv-folie-2" by algogenius (BY 2.0) https://www.flickr.com/photos/59939034@N02/5476290862
+- ex7: "Headphones / Music" by Epicantus (BY 2.0) https://www.flickr.com/photos/36076466@N08/16233402619
+- ex8: "Petra TV Streaming" by Meisje van de Slijterij (BY 2.0) https://www.flickr.com/photos/34379491@N00/2752199175
+- ex9: "Pottery wheel sign" by Ruth and Dave (BY 2.0) https://www.flickr.com/photos/95142644@N00/928226179
+- ex10: "Cooking Class" by LABabble (BY-ND 2.0) https://www.flickr.com/photos/77211283@N00/3454533624
+- ex11: "Bowling ball" by jonkeelty (BY 2.0) https://www.flickr.com/photos/49976436@N00/462798816
+- ex12: "Cat at Talk Story Bookstore" by brewbooks (BY-SA 2.0) https://www.flickr.com/photos/93452909@N00/2483911006
+- ex13: "Taxi?" by Bev Goodwin (BY 2.0) https://www.flickr.com/photos/37390607@N02/10530852525
+- ex14: "Boyz 2 Men Barber Salon - Griffin, Georgia" by josephleenovak (BY 2.0) https://www.flickr.com/photos/9408336@N03/662842570
+- ex15: "Green Day Concert Crowd - Put Your Hands Up For Green Day" by Anirudh Koul (BY 2.0) https://www.flickr.com/photos/84856173@N00/3734360895
+- wl1: "After Fitbit, Fuelband & Up I now play around with the #Shine from @MisfitWearables. First impression: hands down the coolest looking fitness tracker so far!" by bjoern (BY 2.0) https://www.flickr.com/photos/51035812521@N01/9614727702
+- wl2: "Play Gym Mirror" by ECohen (BY-SA 2.0) https://www.flickr.com/photos/7378221@N03/451389044
+- wl3: "hobro Super Mini Massage Gun" by TheBetterDay (BY-ND 2.0) https://www.flickr.com/photos/94977883@N08/49876778672
+- wl4: "茅草萝卜竹遮凉茶 Sugar Cane Herbal Tea - Soup, Box Hill" by avlxyz (BY-SA 2.0) https://www.flickr.com/photos/10559879@N00/2171824050
+- wl5: "Ayurvedic Massage" by Kerala Tourism (BY-SA 2.0) https://www.flickr.com/photos/41358509@N06/3818277626
+- wl6: "water bottle" by Muffet (BY 2.0) https://www.flickr.com/photos/53133240@N00/542497582
+- wl7: "Cat w/Meditation Cushion" by jakemohan (BY 2.0) https://www.flickr.com/photos/70761351@N00/3430295375
+- wl8: "35DY23_1Twist/rotate – standing resistance-band rotation" by sportEX journals (BY-ND 2.0) https://www.flickr.com/photos/33772445@N07/8271842315
+- wl9: "goni eye mask" by crizeel ong (BY 2.0) https://www.flickr.com/photos/51316164@N03/8918366843
+- wl10: "#JRTC XO fuel. Coffee, coconut oil, trail mix, & nut butter. Not pictured, epic bars." by chris.wojtewicz (BY-SA 2.0) https://www.flickr.com/photos/67661066@N03/20119520526
+- wl11: "Massage" by Mussi Katz (PDM 1.0) https://www.flickr.com/photos/52775988@N00/13756344875
+- wl12: "open essential oil bottle" by 1DayReview (BY 2.0) https://www.flickr.com/photos/159770474@N08/30228111798
