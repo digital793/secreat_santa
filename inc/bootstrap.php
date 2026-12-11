@@ -11,6 +11,22 @@ if (!file_exists($cfgFile)) {
     exit('Missing config.php — copy config.sample.php to config.php and fill in your database details, then open install.php.');
 }
 $CONFIG = require $cfgFile;
+
+// Turn database problems into a readable message instead of a blank "HTTP 500".
+set_exception_handler(function (Throwable $t) {
+    http_response_code(500);
+    $msg = 'Something went wrong. Please try again in a moment.';
+    if ($t instanceof PDOException) {
+        $info = $t->errorInfo[1] ?? 0; $code = (string)$t->getCode();
+        if ($code === '42S02' || $info == 1146) $msg = 'The app is not installed yet. The admin needs to open install.php?key=YOUR_INSTALL_KEY once.';
+        elseif ($info == 1045 || $info == 1044 || str_contains($t->getMessage(), '1045')) $msg = 'Cannot log in to the database. Check db_name, db_user and db_pass in config.php.';
+        elseif ($info == 2002 || str_contains($t->getMessage(), '2002')) $msg = 'Cannot reach the database server. Check db_host in config.php (use localhost on Hostinger).';
+    }
+    error_log((string)$t);
+    echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secret Santa</title>'
+       . '<body style="font-family:system-ui;background:#070b1f;color:#eef1ff;display:grid;place-items:center;min-height:100vh;margin:0;padding:1rem">'
+       . '<div style="max-width:480px;padding:2rem;border:1px solid #ffffff24;border-radius:16px;background:#ffffff0d"><h2 style="margin-top:0">Secret Santa</h2><p>' . htmlspecialchars($msg) . '</p></div>';
+});
 date_default_timezone_set($CONFIG['timezone'] ?? 'UTC');
 
 function db(): PDO {
