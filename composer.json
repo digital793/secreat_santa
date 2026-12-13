@@ -1,0 +1,17 @@
+{
+    "name": "secret-santa/app",
+    "description": "Secret Santa web app",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0",
+        "phpmailer/phpmailer": "^7.5"
+    },
+    "config": {
+        "platform": {
+            "php": "8.0.30"
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

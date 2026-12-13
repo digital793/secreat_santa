@@ -30,6 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $a = $_POST['action'] ?? '';
     $uid = (int)($_POST['uid'] ?? 0);
     try {
+        // Only the site owner may change, reset or delete the site owner's account.
+        if ($uid && in_array($a, ['toggle_active', 'toggle_admin', 'reset_pw', 'delete'], true) && !is_superadmin($me)) {
+            $st = $pdo->prepare('SELECT is_superadmin FROM users WHERE id = ?'); $st->execute([$uid]);
+            if ((int)$st->fetchColumn() === 1) throw new RuntimeException("Only the site owner can change the site owner's account.");
+        }
         switch ($a) {
             case 'settings':
                 $g = $_POST['gift_date'] ?? ''; $r = $_POST['reveal_date'] ?? '';
@@ -37,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (strtotime($r) > strtotime($g)) throw new RuntimeException('Reveal time must be on or before the gift day.');
                 set_setting('gift_date', $g); set_setting('reveal_date', $r);
                 set_setting('registration_open', isset($_POST['registration_open']) ? '1' : '0');
-                set_setting('public_wishlists', isset($_POST['public_wishlists']) ? '1' : '0');
                 flash('Settings saved ✅'); break;
             case 'reveal_now':
                 set_setting('reveal_date', date('Y-m-d\TH:i')); flash('Names are now revealed to everyone 🎉'); break;
@@ -47,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->exec('DELETE FROM assignments'); flash('All assignments cleared.'); break;
             case 'add_user':
                 $name = trim($_POST['name'] ?? ''); $email = strtolower(trim($_POST['email'] ?? '')); $pw = $_POST['password'] ?? '';
-                if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pw) < 6) throw new RuntimeException('Name, valid email and 6+ char password required.');
+                if (!$name || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pw) < PASSWORD_MIN) throw new RuntimeException('Name, valid email and ' . PASSWORD_MIN . '+ char password required.');
                 if (!email_allowed($email)) throw new RuntimeException('Only @' . allowed_domain() . ' emails can be added.');
                 $pdo->prepare('INSERT INTO users (name,email,password_hash) VALUES (?,?,?)')->execute([$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
                 flash("User $name added."); break;
@@ -61,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('Role updated.'); break;
             case 'reset_pw':
                 $pw = $_POST['password'] ?? '';
-                if (strlen($pw) < 6) throw new RuntimeException('Password must be 6+ characters.');
+                if (strlen($pw) < PASSWORD_MIN) throw new RuntimeException('Password must be ' . PASSWORD_MIN . '+ characters.');
                 $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([password_hash($pw, PASSWORD_DEFAULT), $uid]);
                 flash('Password reset.'); break;
             case 'delete':
@@ -143,7 +147,7 @@ page_head('Admin', $me, 'admin');
   <h2>👥 User Management <span class="pill"><?= count($users) ?> users · <?= count($active) ?> active</span></h2>
   <form method="post" class="inline-form"><?= csrf_field() ?><input type="hidden" name="action" value="add_user"><input type="hidden" name="tab" value="users">
     <input name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required>
-    <input name="password" placeholder="Temp password" required minlength="6"><button class="btn primary">+ Add user</button>
+    <input name="password" placeholder="Temp password" required minlength="<?= PASSWORD_MIN ?>"><button class="btn primary">+ Add user</button>
   </form>
   <div class="table-wrap"><table>
     <thead><tr><th>User</th><th>Email</th><th>Wishes</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
@@ -159,7 +163,7 @@ page_head('Admin', $me, 'admin');
           <?php foreach (['toggle_active' => $u['active'] ? 'Disable' : 'Enable', 'toggle_admin' => $u['is_admin'] ? 'Make member' : 'Make admin'] as $act => $label): ?>
             <form method="post"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="<?= $act ?>"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><button class="btn ghost xs"><?= $label ?></button></form>
           <?php endforeach; ?>
-          <form method="post" data-name="<?= e($u['name']) ?>" onsubmit="const p=prompt('New password for ' + this.dataset.name + ' (min 6):'); if(!p) return false; this.password.value=p;"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="reset_pw"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><input type="hidden" name="password"><button class="btn ghost xs">Reset PW</button></form>
+          <form method="post" data-name="<?= e($u['name']) ?>" onsubmit="const p=prompt('New password for ' + this.dataset.name + ' (min <?= PASSWORD_MIN ?>):'); if(!p) return false; this.password.value=p;"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="reset_pw"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><input type="hidden" name="password"><button class="btn ghost xs">Reset PW</button></form>
           <form method="post" data-name="<?= e($u['name']) ?>" onsubmit="return confirm('Delete ' + this.dataset.name + ' permanently?')"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="delete"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><button class="btn danger xs">Delete</button></form>
         </td>
       </tr>

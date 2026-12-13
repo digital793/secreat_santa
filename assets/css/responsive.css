@@ -1,0 +1,70 @@
+/* ===== Screen sizes, touch screens and reduced motion ===== */
+
+@media(max-width:860px){
+  .auth-wrap{grid-template-columns:1fr;gap:var(--s-4)}.grid-2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+  .links span{display:none}.inline-form,.store-tools{grid-template-columns:1fr}.store-hero{flex-direction:column;align-items:flex-start}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.emoji{font-size:3.2rem}
+}
+
+/* phones (≤ 600px) */
+@media (max-width:600px){
+  body{font-size:15px}
+  .topnav{top:8px;margin:8px 8px 0;padding:.5rem var(--s-2);gap:.4rem;border-radius:16px}
+  .brand{font-size:1rem;gap:.35rem}
+  .topnav:has(.links a:nth-child(4)) .brand-text{display:none}   /* site owner has one more link */.brand-mark{width:28px;height:28px;border-radius:8px}
+  .links{gap:.1rem}.links a{padding:.55rem .65rem}.links a .ic{width:1.25em;height:1.25em}
+  .me{gap:.4rem}.me .avatar{width:30px;height:30px;font-size:.75rem}.me .btn.sm{padding:.45rem var(--s-2);font-size:.78rem}
+  .container{padding:var(--s-3) .75rem 3rem}
+  .container>section,.grid-2>section{padding:1.1rem;border-radius:16px}
+  .welcome{padding:var(--s-2) 0 var(--s-3)!important}
+  h2{font-size:1.15rem}
+  .row-between{flex-wrap:wrap}
+  /* countdown: 4 equal boxes that always fit */
+  .countdown{gap:.4rem}.countdown>div{flex:1;min-width:0;padding:.7rem .2rem;border-radius:var(--r-md)}
+  .countdown b{font-size:clamp(1.5rem,8vw,2.2rem)}.countdown span{font-size:.6rem;letter-spacing:.08em}
+  .countdown.sm>div{padding:.45rem .2rem}.countdown.sm b{font-size:1.3rem}
+  .cd-label{letter-spacing:.12em;font-size:.75rem}
+  /* products: two per row */
+  .pgrid,.pgrid.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
+  .pbody{padding:var(--s-2) .65rem .75rem}.pbody h4{font-size:.85rem}.prow b{font-size:.9rem}
+  .wish-btn{width:34px;height:34px;font-size:1.1rem;top:6px;inset-inline-end:6px}
+  .tag{top:7px;inset-inline-start:7px;font-size:.62rem}
+  .ph-icon{border-radius:16px}
+  /* store */
+  .store-hero h1{font-size:1.7rem}
+  /* a blur on the header would trap the fixed wishlist button inside it */
+  .store-hero.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:#0b1030cc}
+  .cart-bubble{position:fixed;inset-inline-end:14px;bottom:18px;z-index:var(--z-fab);padding:.75rem 1.1rem;font-size:1rem}
+  .chips{margin-inline:-.75rem;padding-inline:.75rem;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+  .chip{padding:.5rem .85rem}
+  .drawer{width:100vw;border-radius:0}
+  /* admin */
+  .stats{grid-template-columns:repeat(2,1fr);gap:var(--s-2)}.stat{padding:.9rem}.stat b{font-size:1.7rem}
+  .row .btn,.row form{flex:1}.row form .btn{width:100%}
+  .pairs li{grid-template-columns:1fr auto;row-gap:.2rem}.pairs .arrow{display:none}
+  .pairs .giftee{grid-column:1/-1;text-align:start}.pairs .masked{justify-self:start}
+  .spoiler .pairs-head{flex-wrap:wrap;gap:.5rem}
+  td,th{padding:.5rem .45rem}
+  /* auth + misc */
+  .auth-wrap{padding:1.2rem .9rem;gap:var(--s-3);min-height:auto}.auth-card{padding:1.4rem}
+  .gift-3d{transform:scale(.8)}
+  .present{transform:scale(.85);transform-origin:top center}
+  .toast{left:12px;right:12px;transform:none;bottom:14px;text-align:center}
+  @keyframes toast{from{opacity:0;transform:translateY(30px)}}
+  input,select{font-size:16px} /* stops iOS zooming into fields */
+}
+@media (max-width:380px){
+  .brand-text{display:none}
+}
+
+/* no sticky hover lift on touch screens */
+@media (hover:none){.pcard:hover,.chip:hover,.btn.primary:hover{transform:none}.pcard:hover .pimg .photo{transform:none}}
+
+/* Reduced motion: no moving backgrounds, no looping or entrance animations.
+   (Snowfall is switched off in app.js.) Animations end instantly so content still shows in its final state. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .aurora{animation:none!important;transform:none}
+  .grad,.glow,.gift-3d,.gift-3d .lid,.p-lid,.cd-done,.countdown>div:after{animation:none!important}
+  .countdown>div:after{display:none}
+}

@@ -1,10 +1,12 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
+require __DIR__ . '/inc/layout.php';
 if (current_user()) { header('Location: dashboard.php'); exit; }
 
 $mode = ($_GET['mode'] ?? 'login') === 'register' ? 'register' : 'login';
 $error = '';
 $regOpen = setting('registration_open', '1') === '1';
+$dom = allowed_domain();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
@@ -12,72 +14,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pw = $_POST['password'] ?? '';
     if (($_POST['action'] ?? '') === 'register') {
         $mode = 'register';
-        $name = trim($_POST['name'] ?? '');
-        if (!$regOpen) $error = 'Registration is closed by the admin.';
-        elseif (mb_strlen($name) < 2) $error = 'Please enter your name.';
-        elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Please enter a valid email.';
-        elseif (!email_allowed($email)) $error = 'Please use your @' . allowed_domain() . ' email.';
-        elseif (strlen($pw) < 6) $error = 'Password must be at least 6 characters.';
+        $name = clean_text($_POST['name'] ?? '', 100);
+        if (!$regOpen) $error = t('auth.err_reg_closed');
+        elseif (mb_strlen($name) < 2) $error = t('auth.err_name');
+        elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = t('auth.err_email');
+        elseif (!email_allowed($email)) $error = t('auth.err_domain', ['domain' => $dom]);
+        elseif (strlen($pw) < PASSWORD_MIN) $error = t('auth.err_password', ['min' => PASSWORD_MIN]);
         else {
             $st = db()->prepare('SELECT id FROM users WHERE email = ?'); $st->execute([$email]);
-            if ($st->fetch()) $error = 'That email is already registered — please log in.';
+            if ($st->fetch()) $error = t('auth.err_exists');
             else {
                 db()->prepare('INSERT INTO users (name,email,password_hash) VALUES (?,?,?)')
                     ->execute([$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
                 session_regenerate_id(true);
                 $_SESSION['uid'] = (int)db()->lastInsertId();
-                flash("Welcome to the party, $name! 🎉 Start building your wishlist.");
+                flash(t('auth.welcome', ['name' => $name]));
                 header('Location: dashboard.php?welcome=1'); exit;
             }
         }
     } else {
         $st = db()->prepare('SELECT * FROM users WHERE email = ?'); $st->execute([$email]);
         $u = $st->fetch();
-        if (!email_allowed($email)) $error = 'Only @' . allowed_domain() . ' accounts can log in.';
+        if (!email_allowed($email)) $error = t('auth.err_login_domain', ['domain' => $dom]);
         elseif ($u && password_verify($pw, $u['password_hash'])) {
-            if (!$u['active']) $error = 'Your account is disabled. Contact the admin.';
+            if (!$u['active']) $error = t('auth.err_disabled');
             else { session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id']; header('Location: dashboard.php'); exit; }
-        } else $error = 'Wrong email or password.';
+        } else $error = t('auth.err_wrong');
     }
 }
 $gift = setting('gift_date');
-?><!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><?= e($CONFIG['app_name']) ?> — <?= $mode === 'register' ? 'Join' : 'Login' ?></title>
-<link rel="stylesheet" href="assets/style.css">
-</head><body class="auth-page">
-<canvas id="snow"></canvas>
-<div class="aurora"></div>
+html_open(t($mode === 'register' ? 'auth.page_join' : 'auth.page_login'), 'auth-page');
+?>
 <main class="auth-wrap">
   <section class="hero">
-    <div class="gift-3d"><div class="lid"></div><div class="box"></div><div class="ribbon"></div></div>
-    <h1 class="neon">Secret <span>Santa</span></h1>
-    <p class="tagline">Draw names. Build wishlists. Keep the mystery alive until the big reveal.</p>
-    <?php if ($gift): ?><div class="mini-count" data-countdown="<?= strtotime($gift) * 1000 ?>"></div><?php endif; ?>
+    <div class="gift-3d" aria-hidden="true"><div class="lid"></div><div class="box"></div><div class="ribbon"></div></div>
+    <h1 class="neon"><?= brand_html() ?></h1>
+    <p class="tagline"><?= e(t('auth.tagline')) ?></p>
+    <?php if ($gift): ?><div class="mini-count" data-countdown="<?= strtotime($gift) * 1000 ?>" data-prefix="<?= e(t('auth.gift_day_in')) ?>"></div><?php endif; ?>
   </section>
   <section class="glass auth-card">
     <div class="tabs">
-      <a href="?mode=login" class="<?= $mode === 'login' ? 'active' : '' ?>">Login</a>
-      <a href="?mode=register" class="<?= $mode === 'register' ? 'active' : '' ?>">Register</a>
+      <a href="?mode=login" class="<?= $mode === 'login' ? 'active' : '' ?>"><?= e(t('auth.tab_login')) ?></a>
+      <a href="?mode=register" class="<?= $mode === 'register' ? 'active' : '' ?>"><?= e(t('auth.tab_register')) ?></a>
     </div>
-    <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
+    <?php if ($error): ?><div class="alert err" role="alert"><?= e($error) ?></div><?php endif; ?>
     <form method="post" class="fade-in">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="<?= $mode ?>">
       <?php if ($mode === 'register'): ?>
-        <?php if (!$regOpen): ?><div class="alert err">Registration is currently closed.</div><?php endif; ?>
-        <label>Your name<input name="name" required value="<?= e($_POST['name'] ?? '') ?>" autocomplete="name"></label>
+        <?php if (!$regOpen): ?><div class="alert err"><?= e(t('auth.reg_closed_banner')) ?></div><?php endif; ?>
+        <label><?= e(t('auth.name')) ?><input name="name" required maxlength="100" value="<?= e($_POST['name'] ?? '') ?>" autocomplete="name"></label>
       <?php endif; ?>
-      <?php $dom = allowed_domain(); ?>
-      <label>Work email<input type="email" name="email" required placeholder="you@<?= e($dom ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"
-        <?php if ($dom): ?>pattern="[^@\s]+@<?= e(preg_quote($dom, '/')) ?>" title="Use your @<?= e($dom) ?> email"<?php endif; ?>>
-        <?php if ($dom && $mode === 'register'): ?><small class="hint">Only @<?= e($dom) ?> emails can register.</small><?php endif; ?></label>
-      <label>Password<input type="password" name="password" required autocomplete="<?= $mode === 'register' ? 'new-password' : 'current-password' ?>"></label>
-      <button class="btn primary glow"><?= $mode === 'register' ? '🎁 Create my account' : '✨ Enter the workshop' ?></button>
+      <label><?= e(t('auth.email')) ?><input type="email" name="email" required placeholder="you@<?= e($dom ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"
+        <?php if ($dom): ?>pattern="[^@\s]+@<?= e(preg_quote($dom, '/')) ?>" title="<?= e(t('auth.email_title', ['domain' => $dom])) ?>"<?php endif; ?>>
+        <?php if ($dom && $mode === 'register'): ?><small class="hint"><?= e(t('auth.email_hint', ['domain' => $dom])) ?></small><?php endif; ?></label>
+      <label><?= e(t('auth.password')) ?><input type="password" name="password" required <?= $mode === 'register' ? 'minlength="' . PASSWORD_MIN . '"' : '' ?> autocomplete="<?= $mode === 'register' ? 'new-password' : 'current-password' ?>">
+        <?php if ($mode === 'register'): ?><small class="hint"><?= e(t('auth.password_hint', ['min' => PASSWORD_MIN])) ?></small><?php endif; ?></label>
+      <button class="btn primary glow"><?= e(t($mode === 'register' ? 'auth.btn_register' : 'auth.btn_login')) ?></button>
     </form>
-    <p class="muted small center"><?= $mode === 'register' ? 'Already joined? <a href="?mode=login">Log in</a>' : 'New here? <a href="?mode=register">Register yourself</a>' ?></p>
+    <p class="muted small center"><?php if ($mode === 'register'): ?><?= e(t('auth.have_account')) ?> <a href="?mode=login"><?= e(t('auth.log_in')) ?></a><?php else: ?><?= e(t('auth.new_here')) ?> <a href="?mode=register"><?= e(t('auth.register_yourself')) ?></a><?php endif; ?></p>
   </section>
 </main>
-<script src="assets/app.js"></script>
-</body></html>
+<?php html_close();

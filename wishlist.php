@@ -8,24 +8,24 @@ $st = db()->prepare('SELECT product_id FROM wishlist WHERE user_id = ?');
 $st->execute([$me['id']]);
 $mine = array_flip($st->fetchAll(PDO::FETCH_COLUMN));
 
-page_head('Wish Store', $me, 'wish');
+page_head(t('store.title'), $me, 'wish');
 ?>
 <section class="store-hero glass">
   <div>
-    <h1>🛍️ The <span class="grad">Wish Store</span></h1>
-    <p class="muted">Tap ♡ on anything you'd love to unwrap. Your Secret Santa sees your list (not who you are 😉).</p>
+    <h1>🛍️ <?= strtr(e(t('store.heading', ['store' => '{store}'])), ['{store}' => '<span class="grad">' . e(t('store.heading_hl')) . '</span>']) ?></h1>
+    <p class="muted"><?= e(t('store.intro')) ?></p>
   </div>
-  <a href="#" class="cart-bubble" id="openDrawer">♥ <b id="wishCount"><?= count($mine) ?></b></a>
+  <a href="#" class="cart-bubble" id="openDrawer" aria-label="<?= e(t('store.open_list')) ?>">♥ <b id="wishCount"><?= count($mine) ?></b></a>
 </section>
 
 <div class="store-tools">
-  <input type="search" id="search" placeholder="🔍 Search teddy, chocolate, hoodie…">
-  <select id="sort">
-    <option value="">Sort: Featured</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option>
+  <input type="search" id="search" placeholder="<?= e(t('store.search')) ?>" aria-label="<?= e(t('store.search')) ?>">
+  <select id="sort" aria-label="<?= e(t('store.sort')) ?>">
+    <option value=""><?= e(t('store.sort')) ?></option><option value="low"><?= e(t('store.sort_low')) ?></option><option value="high"><?= e(t('store.sort_high')) ?></option>
   </select>
 </div>
 <div class="chips" id="chips">
-  <button class="chip active" data-cat="all"><?= icon('grid') ?> All</button>
+  <button class="chip active" data-cat="all"><?= icon('grid') ?> <?= e(t('store.all')) ?></button>
   <?php foreach (CATEGORIES as $k => $c): ?>
     <button class="chip" data-cat="<?= $k ?>" style="--c1:<?= $c[2] ?>;--c2:<?= $c[3] ?>"><?= icon(CAT_ICONS[$k] ?? 'sparkle') ?> <?= e($c[0]) ?></button>
   <?php endforeach; ?>
@@ -36,11 +36,11 @@ page_head('Wish Store', $me, 'wish');
     <div class="pwrap" data-price="<?= $p['price'] ?>"><?= product_card($p, isset($mine[$p['id']])) ?></div>
   <?php endforeach; ?>
 </div>
-<p class="center muted" id="noResults" hidden>No gifts match that search 🎅</p>
+<p class="center muted" id="noResults" hidden><?= e(t('store.no_results')) ?></p>
 
-<aside class="drawer glass" id="drawer">
-  <div class="row-between"><h3>💝 My Wishlist</h3><button class="btn ghost sm" id="closeDrawer">✕</button></div>
-  <p class="muted small">Tap ⭐ to mark your top wish.</p>
+<aside class="drawer glass" id="drawer" aria-label="<?= e(t('store.drawer')) ?>">
+  <div class="row-between"><h3><?= e(t('store.drawer')) ?></h3><button class="btn ghost sm" id="closeDrawer" aria-label="<?= e(t('store.close')) ?>">✕</button></div>
+  <p class="muted small"><?= e(t('store.drawer_hint')) ?></p>
   <div id="drawerList"></div>
 </aside>
 <?php page_foot();

@@ -2,10 +2,12 @@ Options -Indexes
 DirectoryIndex index.php
 
 # Block direct access to config, includes and repo files
-<FilesMatch "^(config\.php|config\.sample\.php|README\.md|\.gitignore)$">
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|\.gitignore|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
-RedirectMatch 403 ^/?(inc|\.git)(/|$)
+# Code, language files, migrations, tools, backups and vendor are never served.
+# Matches at any depth, so it also works when the app lives in a sub-folder (e.g. local XAMPP /secret_santa/).
+RedirectMatch 403 (^|/)(inc|lang|migrations|tools|backups|vendor|\.git)(/|$)
 
 # Force HTTPS (Hostinger provides free SSL)
 RewriteEngine On

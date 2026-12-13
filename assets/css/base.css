@@ -1,0 +1,12 @@
+/* ===== Base: reset, type, links, focus ===== */
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900}
+h2{font-size:1.3rem;margin-block-end:var(--s-3)}
+h3{margin-block:1.2rem .8rem}
+code{font-size:.9em;padding:.05rem .35rem;border-radius:6px;background:var(--surface-3)}
+.muted{color:var(--muted)}.small{font-size:.85rem}.center{text-align:center}
+.plain-list{padding-inline-start:1.2rem;margin-block:var(--s-2) var(--s-3)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

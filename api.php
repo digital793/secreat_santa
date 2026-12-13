@@ -23,7 +23,7 @@ function my_list(int $uid, array $idx): array {
 }
 
 if (in_array($action, ['toggle', 'star'], true) && !isset($idx[$pid])) {
-    http_response_code(400); echo json_encode(['error' => 'Unknown product']); exit;
+    http_response_code(400); echo json_encode(['error' => t('api.unknown_product')]); exit;
 }
 
 if ($action === 'toggle') {
@@ -32,7 +32,7 @@ if ($action === 'toggle') {
     $on = false;
     if ($del->rowCount() === 0) {
         $count = db()->prepare('SELECT COUNT(*) FROM wishlist WHERE user_id = ?'); $count->execute([$me['id']]);
-        if ((int)$count->fetchColumn() >= 30) { echo json_encode(['error' => 'Max 30 wishes — be choosy! 😄']); exit; }
+        if ((int)$count->fetchColumn() >= 30) { echo json_encode(['error' => t('api.max_wishes')]); exit; }
         db()->prepare('INSERT INTO wishlist (user_id, product_id) VALUES (?, ?)')->execute([$me['id'], $pid]);
         $on = true;
     }
@@ -43,5 +43,5 @@ if ($action === 'toggle') {
 } elseif ($action === 'list') {
     echo json_encode(['list' => my_list((int)$me['id'], $idx)]);
 } else {
-    http_response_code(400); echo json_encode(['error' => 'Unknown action']);
+    http_response_code(400); echo json_encode(['error' => t('api.unknown_action')]);
 }

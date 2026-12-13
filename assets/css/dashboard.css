@@ -1,0 +1,40 @@
+/* ===== Dashboard: countdown, giftee card and reveal, participants ===== */
+
+/* countdown */
+.countdown-card{text-align:center}
+.cd-label{letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:.85rem;margin-block-end:var(--s-3);display:inline-flex;align-items:center;gap:.5rem}
+.countdown{display:flex;justify-content:center;gap:clamp(.5rem,2vw,1.2rem);margin-block-end:var(--s-3)}
+.countdown>div{min-width:clamp(70px,14vw,120px);padding:var(--s-3) .5rem;border-radius:var(--r-lg);background:linear-gradient(160deg,#ffffff1a,#ffffff05);border:1px solid var(--line);position:relative;overflow:hidden}
+.countdown>div:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,#ffffff22,transparent 60%);transform:translateX(-100%);animation:sweep 4s infinite}
+.countdown b{display:block;font-size:clamp(2rem,6vw,3.8rem);font-weight:900;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.countdown span{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.countdown.sm>div{min-width:56px;padding:.5rem}.countdown.sm b{font-size:1.6rem}
+.cd-done{font-size:1.8rem;font-weight:900;animation:hover 2s infinite}
+
+/* giftee card */
+.mystery{text-align:center;padding:var(--s-3) 0}.mystery .big{font-weight:700;margin:var(--s-2) 0}
+.qbox{width:110px;height:110px;margin:auto;display:grid;place-items:center;font-size:3.5rem;font-weight:900;border-radius:24px;background:linear-gradient(135deg,var(--violet),var(--red));animation:wobble 2.5s ease-in-out infinite;box-shadow:0 0 40px #9d4edd88}
+
+/* sealed envelope placeholder */
+.sealed{position:relative;width:180px;height:116px;margin:.5rem auto 1.2rem;border-radius:var(--r-md);border:1px solid var(--line);background:linear-gradient(180deg,var(--surface-2),#ffffff05);overflow:hidden}
+.sealed:before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,var(--line) 50%,transparent 50.4%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.6%,var(--line) 50%,transparent 50.4%) right/50% 100% no-repeat;height:60%}
+.sealed .seal{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--seal);color:#fff3;box-shadow:0 2px 0 #0003,inset 0 0 0 3px #0002}
+.sealed .seal .ic{width:18px;height:18px;color:#ffe9ec}
+.sealed .lines{position:absolute;inset-inline:18px;bottom:14px;display:grid;gap:5px}
+.sealed .lines i{display:block;height:3px;border-radius:2px;background:var(--surface-3)}.sealed .lines i:nth-child(2){width:70%}.sealed .lines i:nth-child(3){width:40%}
+
+/* present reveal (decorative positions) */
+.present{position:relative;width:220px;height:200px;margin:var(--s-3) auto;cursor:pointer}
+.p-box{position:absolute;bottom:0;left:20px;width:180px;height:130px;border-radius:12px;background-image:linear-gradient(90deg,transparent 80px,var(--gold) 80px 100px,transparent 100px),var(--grad-gift)}
+.p-lid{position:absolute;top:45px;left:10px;width:200px;height:34px;border-radius:10px;z-index:2;background-image:linear-gradient(90deg,transparent 90px,var(--gold) 90px 110px,transparent 110px),var(--grad-lid);transition:1s cubic-bezier(.3,1.6,.5,1);animation:hover 2s infinite}
+.p-name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;font-size:1.6rem;font-weight:900;opacity:0;transform:scale(.3);transition:.8s .3s var(--ease-spring);z-index:3;text-shadow:0 0 20px #000}
+.present.open .p-lid{transform:translate(60px,-140px) rotate(40deg);opacity:0;animation:none}
+.present.open .p-box{opacity:.25;transition:var(--dur-slow)}.present.open .p-name{opacity:1;transform:scale(1) translateY(-30px)}
+
+/* participants */
+.people{display:grid;gap:.7rem}
+.person{border:1px solid var(--line);border-radius:16px;background:var(--surface-1);animation:rise .5s both;overflow:hidden}
+.person summary{list-style:none;display:flex;align-items:center;gap:.8rem;padding:.8rem var(--s-3);cursor:pointer;transition:background-color var(--dur-fast)}
+.person summary::-webkit-details-marker{display:none}.person summary:hover{background:var(--surface-2)}
+.person .pname{flex:1;font-weight:700}.person em{color:var(--gold);font-style:normal;font-weight:400}
+.person[open]{background:#ffffff0f}.person>.pgrid,.person>p{padding:0 var(--s-3) var(--s-3)}

@@ -1,0 +1,36 @@
+/* ===== Effects: aurora, snow, 3D gift, confetti and shared animations ===== */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:var(--z-snow)}
+.aurora{position:fixed;inset:-20%;z-index:var(--z-bg);opacity:var(--aurora-opacity);
+  background:radial-gradient(40% 35% at 20% 20%,#ff4d6d55,transparent 70%),radial-gradient(35% 30% at 80% 25%,#4cc9f055,transparent 70%),radial-gradient(40% 40% at 50% 90%,#9d4edd55,transparent 70%);
+  filter:blur(40px);animation:aur 18s ease-in-out infinite alternate}
+
+/* floating 3D gift (login hero) — decorative, so physical left/top are fine */
+.gift-3d{position:relative;width:140px;height:140px;margin:0 auto var(--s-4);animation:hover 3s ease-in-out infinite}
+.gift-3d .box{position:absolute;bottom:0;left:10px;width:120px;height:95px;background:var(--grad-gift);border-radius:10px}
+.gift-3d .lid{position:absolute;top:22px;left:0;width:140px;height:30px;background:var(--grad-lid);border-radius:8px;z-index:2;animation:lid 3s ease-in-out infinite}
+.gift-3d .ribbon{position:absolute;left:60px;top:22px;width:20px;height:118px;background:var(--gold);z-index:3}
+.gift-3d .ribbon:before,.gift-3d .ribbon:after{content:'';position:absolute;top:-24px;width:34px;height:26px;border:7px solid var(--gold);border-radius:50% 50% 0 50%}
+.gift-3d .ribbon:before{left:-30px;transform:rotate(-20deg)}.gift-3d .ribbon:after{right:-30px;transform:rotate(20deg) scaleX(-1)}
+
+/* confetti and flying heart */
+.confetti{position:fixed;width:10px;height:14px;z-index:var(--z-fx);pointer-events:none;border-radius:2px;animation:conf 2s cubic-bezier(.1,.8,.3,1) forwards}
+.fly{position:fixed;z-index:200;font-size:2rem;color:var(--red);pointer-events:none;transition:.7s cubic-bezier(.5,-.3,.7,1)}
+
+.float-in{animation:rise .7s var(--ease-out) both}
+.fade-in{animation:rise .5s}
+.pop{animation:pop .4s}
+.flip{animation:flip .5s}
+.bounce{font-size:3.5rem;animation:hover 1.6s infinite}
+
+@keyframes aur{to{transform:rotate(12deg) scale(1.15)}}
+@keyframes shine{to{background-position:200%}}
+@keyframes glow{50%{box-shadow:0 0 28px #ff4d6d99}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,30px)}}
+@keyframes hover{50%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes lid{50%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}}
+@keyframes pop{50%{transform:scale(1.4)}}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.2}}
+@keyframes sweep{to{transform:translateX(100%)}}
+@keyframes wobble{25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}

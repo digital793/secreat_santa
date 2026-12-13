@@ -1,0 +1,16 @@
+/* ===== Layout: top navigation, page container, grids, environment banner ===== */
+.topnav{position:sticky;top:12px;margin:12px auto 0;max-width:1200px;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;z-index:var(--z-nav);border-radius:var(--r-lg)}
+.links{display:flex;gap:var(--s-1)}
+.links a{color:var(--muted);text-decoration:none;padding:.5rem .9rem;border-radius:var(--r-sm);font-weight:500;transition:background-color var(--dur-fast),color var(--dur-fast);display:inline-flex;align-items:center;gap:.45rem}
+.links a:hover,.links a.active{color:var(--txt);background:var(--surface-3)}
+.me{display:flex;gap:.7rem;align-items:center}
+
+.container{max-width:1200px;margin:auto;padding:var(--s-4) var(--s-3) 4rem;position:relative;z-index:var(--z-content)}
+.container>section,.grid-2>section{padding:1.6rem;margin-block-end:var(--s-4)}
+.welcome{padding:var(--s-3) 0 var(--s-4)!important}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4);margin-block-end:var(--s-4)}.grid-2>section{margin:0}
+.row{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);margin-block-end:var(--s-3)}.row-between h2{margin:0}
+
+/* staging / local copies show a strip at the top so nobody mistakes them for the live site */
+.env-banner{position:sticky;top:0;z-index:var(--z-banner);text-align:center;font-size:.75rem;font-weight:700;letter-spacing:.08em;padding:.3rem;background:var(--gold);color:var(--on-light)}

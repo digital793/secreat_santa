@@ -1,0 +1,63 @@
+/* ===== Components: glass cards, buttons, inputs, alerts, toasts, pills, avatars, icons ===== */
+
+/* frosted glass card */
+.glass{background-color:var(--glass-tint);background-image:linear-gradient(var(--glass),var(--glass));border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:var(--shadow-card);position:relative;z-index:var(--z-content)}
+
+/* gradient text */
+.grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 6s linear infinite}
+
+/* buttons */
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:.8rem 1.3rem;border-radius:var(--r-md);color:var(--on-accent);text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;justify-content:center;transition:transform var(--dur-fast),box-shadow var(--dur-fast),background-color var(--dur-fast)}
+.btn.primary{background:var(--grad-primary)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-glow)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}.btn.ghost:hover{background:var(--surface-3)}
+.btn.danger{background:#ff4d6d33;border:1px solid #ff4d6d88}
+.btn.sm{padding:.5rem .9rem;font-size:.85rem}.btn.xs{padding:.3rem .6rem;font-size:.75rem;border-radius:var(--r-xs)}
+.glow{animation:glow 2.5s ease-in-out infinite}
+
+/* inputs */
+input,select{width:100%;font:inherit;color:var(--txt);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:.8rem 1rem;outline:none;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:var(--focus-ring)}
+input::placeholder{color:#a9b1d6aa}
+select option{background:var(--bg-option)}
+label{display:block;font-size:.85rem;color:var(--muted);margin-block-end:.9rem}label input,label select{margin-block-start:.35rem}
+label.check{display:flex;gap:var(--s-2);align-items:center;color:var(--txt)}label.check input{width:auto;margin:0;accent-color:var(--red)}
+label .hint{display:block;margin-block-start:.35rem;font-size:.75rem;color:var(--muted)}
+form{display:block}form .btn{margin-block-start:var(--s-1)}
+
+/* alerts and toasts */
+.alert{padding:.8rem 1rem;border-radius:var(--r-sm);margin-block-end:var(--s-3);position:relative;z-index:var(--z-content)}
+.alert.err{background:#ff4d6d22;border:1px solid #ff4d6d66}
+.alert.warn{background:#ffd16622;border:1px solid #ffd16666}
+.alert.ok{background:#06d6a022;border:1px solid #06d6a066}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:var(--z-toast);padding:.9rem 1.4rem;border-radius:var(--r-md);background:#06d6a0e6;color:var(--on-light);font-weight:700;animation:toast .4s cubic-bezier(.2,1.4,.4,1)}
+.toast.err{background:#e0294fe6;color:var(--on-accent)}.toast.warn{background:#ffd166e6}
+
+/* pills and avatars */
+.pill{display:inline-block;padding:.15rem .6rem;border-radius:var(--r-pill);background:var(--surface-3);font-size:.75rem;font-weight:500}
+.pill.ok{background:#06d6a033;color:var(--mint)}.pill.off{background:#ff4d6d33;color:var(--red)}
+.avatar{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#0b0f2a;font-weight:900;font-size:.85rem;flex-shrink:0}
+.avatar.sm{width:28px;height:28px;font-size:.7rem;vertical-align:middle}.avatar.xl{width:80px;height:80px;font-size:1.8rem}
+
+/* line icons */
+.ic{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+.ic.inline{vertical-align:-.15em;margin-inline-end:.2rem}
+h1 .ic{vertical-align:-.1em}
+h2 .h-ic{width:1em;height:1em;color:var(--muted);margin-inline-end:.35rem;vertical-align:-.12em}
+
+/* empty states */
+.empty{text-align:center;padding:var(--s-5) 0}
+.empty-ic{width:64px;height:64px;margin:0 auto var(--s-3);display:grid;place-items:center;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface-1);color:var(--muted)}
+.empty-ic .ic{width:28px;height:28px}
+
+/* segmented tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:var(--r-md);padding:4px;margin-block-end:1.4rem}
+.tabs a{flex:1;text-align:center;padding:var(--s-2);border-radius:10px;color:var(--muted);text-decoration:none;font-weight:700;transition:background-color var(--dur),color var(--dur)}
+.tabs a.active{background:var(--grad-primary);color:var(--on-accent)}
+
+/* brand wordmark (name from Site settings; the highlighted part is wrapped in .bn-hl) */
+.brand{font-weight:900;font-size:1.2rem;color:var(--txt);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.brand-text{color:var(--red);white-space:nowrap}   /* the header logo is all accent colour, as before */
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ffffff12;border:1px solid var(--line);color:var(--red)}
+.brand-mark .ic{width:18px;height:18px}

@@ -218,9 +218,9 @@ function product_index(): array {
 function product_card(array $p, bool $inList = false, bool $interactive = true, int $priority = 0): string {
     [$cn, , $c1, $c2] = CATEGORIES[$p['cat']];
     $tag = $p['tag'] ? '<span class="tag">' . e($p['tag']) . '</span>' : '';
-    $prio = $priority === 1 ? '<span class="prio">❤️ Top wish</span>' : '';
+    $prio = $priority === 1 ? '<span class="prio">' . e(t('product.top_wish')) . '</span>' : '';
     $btn = $interactive
-        ? '<button class="wish-btn ' . ($inList ? 'on' : '') . '" data-id="' . e($p['id']) . '" aria-label="Toggle wishlist">' . ($inList ? '♥' : '♡') . '</button>'
+        ? '<button class="wish-btn ' . ($inList ? 'on' : '') . '" data-id="' . e($p['id']) . '" aria-label="' . e(t('product.toggle')) . '" aria-pressed="' . ($inList ? 'true' : 'false') . '">' . ($inList ? '♥' : '♡') . '</button>'
         : '';
     return '<article class="pcard" data-cat="' . e($p['cat']) . '" data-name="' . e(strtolower($p['name'])) . '" style="--c1:' . $c1 . ';--c2:' . $c2 . '">'
         . '<div class="pimg">' . ($p['img'] ? '<img class="photo" src="' . e($p['img']) . '" alt="' . e($p['name']) . '" loading="lazy">' : '<span class="ph-icon">' . icon(CAT_ICONS[$p['cat']] ?? 'gift') . '</span>') . $tag . $btn . '</div>'
