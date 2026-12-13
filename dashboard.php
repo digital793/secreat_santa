@@ -103,7 +103,8 @@ page_head('Dashboard', $me, 'dash');
         <summary>
           <span class="avatar" style="background:<?= avatar_color($u['name']) ?>"><?= e(initials($u['name'])) ?></span>
           <span class="pname"><?= e($u['name']) ?><?= $u['id'] == $me['id'] ? ' <em>(you)</em>' : '' ?></span>
-          <span class="pill"><?= (int)$u['wc'] ?> wishes</span>
+          <?php /* Others' wish counts are admin-only: matching a count to your giftee's list would give away who they are. */ ?>
+          <?php if ($isAdmin || $u['id'] == $me['id']): ?><span class="pill"><?= (int)$u['wc'] ?> wishes</span><?php endif; ?>
         </summary>
         <?php if ($isAdmin || $u['id'] == $me['id']):
             $ul = wishlist_of((int)$u['id']); ?>

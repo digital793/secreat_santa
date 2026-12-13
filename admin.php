@@ -159,8 +159,8 @@ page_head('Admin', $me, 'admin');
           <?php foreach (['toggle_active' => $u['active'] ? 'Disable' : 'Enable', 'toggle_admin' => $u['is_admin'] ? 'Make member' : 'Make admin'] as $act => $label): ?>
             <form method="post"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="<?= $act ?>"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><button class="btn ghost xs"><?= $label ?></button></form>
           <?php endforeach; ?>
-          <form method="post" onsubmit="const p=prompt('New password for <?= e($u['name']) ?> (min 6):'); if(!p) return false; this.password.value=p;"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="reset_pw"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><input type="hidden" name="password"><button class="btn ghost xs">Reset PW</button></form>
-          <form method="post" onsubmit="return confirm('Delete <?= e($u['name']) ?> permanently?')"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="delete"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><button class="btn danger xs">Delete</button></form>
+          <form method="post" data-name="<?= e($u['name']) ?>" onsubmit="const p=prompt('New password for ' + this.dataset.name + ' (min 6):'); if(!p) return false; this.password.value=p;"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="reset_pw"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><input type="hidden" name="password"><button class="btn ghost xs">Reset PW</button></form>
+          <form method="post" data-name="<?= e($u['name']) ?>" onsubmit="return confirm('Delete ' + this.dataset.name + ' permanently?')"><?= csrf_field() ?><input type="hidden" name="tab" value="users"><input type="hidden" name="action" value="delete"><input type="hidden" name="uid" value="<?= $u['id'] ?>"><button class="btn danger xs">Delete</button></form>
         </td>
       </tr>
     <?php endforeach; ?>
