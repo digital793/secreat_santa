@@ -20,6 +20,8 @@ if (is_file(APP_ROOT . '/vendor/autoload.php')) require APP_ROOT . '/vendor/auto
 require __DIR__ . '/i18n.php';
 require __DIR__ . '/site.php';
 require __DIR__ . '/countries.php';
+require __DIR__ . '/mailer.php';
+require __DIR__ . '/auth.php';
 
 // Turn database problems into a readable message instead of a blank "HTTP 500".
 set_exception_handler(function (Throwable $t) {
@@ -79,7 +81,11 @@ function check_csrf(): void {
 }
 
 function current_user(): ?array {
-    if (empty($_SESSION['uid'])) return null;
+    if (empty($_SESSION['uid'])) {
+        // No session: try the 60-day "stay logged in" cookie (ignored until the database update has run).
+        if (PHP_SAPI === 'cli' || empty($_COOKIE[REMEMBER_COOKIE])) return null;
+        try { if (!remember_login()) return null; } catch (PDOException $e) { return null; }
+    }
     static $u = false;
     if ($u === false) {
         $st = db()->prepare('SELECT * FROM users WHERE id = ? AND active = 1');

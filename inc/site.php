@@ -30,6 +30,9 @@ function site_setting(string $key): string {
     return ($v === null || $v === '') ? $default : $v;
 }
 
+/** A site setting, or '' when the database isn't reachable yet. */
+function site_setting_safe(string $k): string { try { return site_setting($k); } catch (Throwable $t) { return ''; } }
+
 /** The site's name as plain text. Use e(brand()) in HTML. */
 function brand(): string {
     static $b = null;

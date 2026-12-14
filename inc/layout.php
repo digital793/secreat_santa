@@ -44,7 +44,7 @@ function page_head(string $title, array $user, string $active): void {
     <?php if (is_superadmin($user)): ?><a href="superadmin.php" class="<?= $active==='super'?'active':'' ?>"><?= icon('sparkle') ?> <span><?= e(t('nav.site')) ?></span></a><?php endif; ?>
   </div>
   <div class="me">
-    <span class="avatar" style="background:<?= avatar_color($user['name']) ?>"><?= e(initials($user['name'])) ?></span>
+    <a href="account.php" class="avatar" style="background:<?= avatar_color($user['name']) ?>" title="<?= e(t('nav.account')) ?>" aria-label="<?= e(t('nav.account')) ?>"><?= e(initials($user['name'])) ?></a>
     <a href="logout.php" class="btn ghost sm"><?= e(t('nav.logout')) ?></a>
   </div>
 </nav>
@@ -54,6 +54,8 @@ function page_head(string $title, array $user, string $active): void {
         require_once __DIR__ . '/migrate.php';
         if ($n = count(pending_migrations(db()))) echo '<div class="alert warn">' . e(t('migrate.banner', ['count' => $n])) . ' <a href="migrate.php">' . e(t('migrate.open')) . '</a></div>';
     }
+    if (array_key_exists('email_verified_at', $user) && !$user['email_verified_at'] && $active !== 'account')
+        echo '<div class="alert warn">' . e(t('auth.unverified', ['email' => $user['email']])) . ' <a href="account.php#verify">' . e(t('auth.unverified_link')) . '</a></div>';
     if ($f = flash()): ?><div class="toast <?= e($f[1]) ?>" role="status"><?= e($f[0]) ?></div><?php endif;
 }
 
@@ -79,7 +81,6 @@ function footer_links(): array {
     foreach (['privacy.php' => 'footer.privacy', 'terms.php' => 'footer.terms'] as $f => $k) if (is_file(APP_ROOT . '/' . $f)) $links[$f] = t($k);
     return $links;
 }
-function site_setting_safe(string $k): string { try { return site_setting($k); } catch (Throwable $t) { return ''; } }
 
 /** Information pages (disclosure, privacy, terms): full menu when logged in, plain card otherwise. */
 function info_head(string $title): void {

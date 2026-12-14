@@ -28,11 +28,11 @@ A plain **PHP 8 + MySQL** web app. No build step and no Node. The only Composer 
 
 ## Logging in: site owner, admins and members
 
-Everyone uses the **same login form** (`index.php`, *Login* tab) with their email and password. Only emails on the allowed domain (`allowed_email_domain` in `config.php`, e.g. `@cloutgency.com`) can register or log in. What you see after login depends on your role:
+Everyone uses the **same login form** (`index.php`, *Login* tab): email and password, or **“Email me a login link”** (no password needed; the link works once, for 30 minutes). Ticking *Keep me logged in* keeps that device logged in for 60 days. Only emails on the allowed domain (`allowed_email_domain` in `config.php`, e.g. `@cloutgency.com`) can register or log in. What you see after login depends on your role:
 
 | Role | How the account is created | What it can do |
 |---|---|---|
-| **Member** (regular user) | Signs up on the *Register* tab (name, work email, password of 8+ characters), or is added by an admin on the Admin page | Dashboard, Wish Store, own wishlist |
+| **Member** (regular user) | Signs up on the *Register* tab (name, work email, optional password of 8+ characters; a confirmation link is emailed), or is added by an admin on the Admin page | Dashboard, Wish Store, own wishlist |
 | **Admin** | Signs up as a member first; an existing admin then clicks **Make admin** next to them on the Admin page | Everything a member can, plus the **Admin** page (dates, draw, users) |
 | **Site owner** (super admin) | Created **once** by the installer, or by the first database update on an existing site (see below). Cannot be created through the Register form | Everything an admin can, plus the **Site** page (site settings, brand name, database updates). Its account can't be changed, reset or deleted by other admins |
 
@@ -49,12 +49,27 @@ There is no separate super-admin login page and no default password: the passwor
 
 ### Forgotten passwords
 - **Members and admins:** an admin (or the site owner) clicks **Reset PW** next to them on the Admin page and tells them the new password.
-- **Site owner:** other admins can't reset it. Until password-reset emails arrive (Phase 2), reset it in phpMyAdmin:
+- **Anyone, including the site owner:** use *Email me a login link* on the login page, then set a new password on the **account page** (click your initials, top right). This needs email set up (see *Email* below).
+- **If email isn't working yet:** reset it in phpMyAdmin:
   1. Create a hash on any computer with PHP: `php -r 'echo password_hash("YOUR-NEW-PASSWORD", PASSWORD_DEFAULT), PHP_EOL;'`
   2. phpMyAdmin → your database → SQL: `UPDATE users SET password_hash = 'PASTE-THE-HASH' WHERE email = 'owner@example.com';`
 
 ### Adding another site owner
 There is deliberately no button for this. If ever needed: phpMyAdmin → SQL → `UPDATE users SET is_superadmin = 1, is_admin = 1 WHERE email = 'person@example.com';`
+
+## Email (Phase 2)
+
+Every email (login links, confirmations and, from Phase 3, invites and draw results) is put in a queue (`email_outbox`) and sent by a cron job. Login links are also sent straight away.
+
+1. **Mailbox:** hPanel → Emails → create a mailbox on your domain, e.g. `hello@your-domain.com`. Set up SPF and DKIM for the domain (hPanel shows the DNS records) so emails don't land in spam.
+2. **config.php:** fill in `base_url`, `mail_driver` (`smtp`), `mail_from`, `smtp_host`, `smtp_port`, `smtp_secure`, `smtp_user`, `smtp_pass` (see `config.sample.php`). The password stays in `config.php` on the server only.
+3. **Cron job:** hPanel → Advanced → Cron Jobs → every minute: `/usr/bin/php /home/<user>/public_html/tools/cron.php` (the exact path is shown on *Site → Email*).
+4. **Check:** *Site → Email* → *Send test email*. The page warns when emails wait longer than 10 minutes or the cron job has stopped.
+
+- **Unsubscribe:** every email has an unsubscribe link and the one-click header Gmail and Yahoo require. People who unsubscribe still get login links and confirmations (they ask for those), but no group emails. Members can change this on their account page.
+- **Bounces and spam reports:** set `webhook_secret` in `config.php` and point your email provider's webhook at `https://your-domain/webhook_email.php?key=<secret>` (JSON `{"email": "...", "type": "bounce"|"complaint"}`). Those addresses are blocked; *Site → Email* lists them and can unblock them.
+- **Testing locally:** `'mail_driver' => 'log'` writes each email to `storage/mail/` (HTML) and `storage/mail.log` instead of sending.
+- **Accounts:** passwords are now optional. Each person can add, change or remove their password, confirm their email and log out on every device on the account page (`account.php`).
 
 ## Database updates (migrations)
 - Numbered files in `migrations/` (`001_baseline.sql`, `002_….php`, …). Each runs once, in order, and is recorded in the `schema_migrations` table.

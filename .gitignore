@@ -5,3 +5,5 @@ Thumbs.db
 .claude/
 hostinger/
 backups/
+storage/*
+!storage/.htaccess

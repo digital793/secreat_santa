@@ -27,4 +27,20 @@ return [
     // Best outside the website folder, e.g. '/home/u123456789/backups' on Hostinger. Default: backups/ in the app (blocked from the web).
     'backup_dir'  => '',
     'backup_keep' => 20,
+
+    // Full address of the site, used for links in emails (needed because the cron job has no web address).
+    'base_url' => 'https://your-domain.com',
+
+    // Email. 'smtp' (recommended; Hostinger: hPanel → Emails → create a mailbox), 'mail' (PHP mail()), or
+    // 'log' (local testing: emails are written to storage/mail/ instead of being sent).
+    'mail_driver' => 'smtp',
+    'mail_from'   => 'hello@your-domain.com',   // must be a mailbox on your own domain (SPF/DKIM)
+    'smtp_host'   => 'smtp.hostinger.com',
+    'smtp_port'   => 465,
+    'smtp_secure' => 'ssl',                     // 'ssl' (port 465) or 'tls' (port 587)
+    'smtp_user'   => 'hello@your-domain.com',
+    'smtp_pass'   => 'CHANGE_ME',
+
+    // Secret for webhook_email.php (bounce and spam-complaint reports from your email provider). Leave '' to turn it off.
+    'webhook_secret' => '',
 ];
