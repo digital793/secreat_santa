@@ -83,7 +83,7 @@ function renderDrawer(list) {
   const box = document.getElementById('drawerList'); if (!box) return;
   document.getElementById('wishCount').textContent = list.length;
   box.innerHTML = list.length ? list.map(p => `
-    <div class="ditem">${p.img ? `<img class="dphoto" src="${esc(p.img)}" alt="">` : `<span class="dphoto dph"></span>`}<div><b>${esc(p.name)}</b><small>₹${Number(p.price).toLocaleString('en-IN')}</small></div>
+    <div class="ditem">${p.img ? `<img class="dphoto" src="${esc(p.img)}" alt="">` : `<span class="dphoto dph"></span>`}<div><b>${esc(p.name)}</b><small>${esc(p.band)}</small></div>
     <button class="star ${p.priority === 1 ? 'on' : ''}" data-star="${esc(p.id)}" title="${esc(T('top_wish'))}" aria-label="${esc(T('top_wish'))}">⭐</button>
     <button class="rm" data-rm="${esc(p.id)}" title="${esc(T('remove'))}" aria-label="${esc(T('remove'))}">✕</button></div>`).join('')
     : `<p class="muted center">${esc(T('empty_list'))}</p>`;
@@ -133,7 +133,7 @@ function flyHeart(from) {
       const c = w.firstElementChild, ok = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q) || c.dataset.cat.includes(q));
       w.hidden = !ok; if (ok) shown++;
     });
-    const sorted = sort.value ? [...items].sort((a, b) => (a.dataset.price - b.dataset.price) * (sort.value === 'low' ? 1 : -1)) : items;
+    const sorted = sort.value ? [...items].sort((a, b) => (a.dataset.rank - b.dataset.rank) * (sort.value === 'low' ? 1 : -1)) : items;
     sorted.forEach(i => store.appendChild(i));
     document.getElementById('noResults').hidden = shown > 0;
   };

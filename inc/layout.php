@@ -20,7 +20,8 @@ function html_open(string $title, string $bodyClass = '', bool $effects = true):
 <?php if ($effects): ?><canvas id="snow" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><?php endif;
 }
 
-function html_close(): void { ?>
+function html_close(): void {
+    site_footer(); ?>
 <script>window.I18N = <?= json_encode(js_strings(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
 <script src="<?= e(asset('app.js')) ?>"></script>
 </body></html>
@@ -59,6 +60,47 @@ function page_head(string $title, array $user, string $active): void {
 function page_foot(): void { ?>
 </main>
 <?php html_close();
+}
+
+/** Footer on every page: disclosure (when any link earns a commission) and legal links. */
+function site_footer(): void {
+    $aff = false;
+    try { require_once __DIR__ . '/links.php'; $aff = affiliate_active(); } catch (Throwable $t) { /* not installed yet */ } ?>
+<footer class="site-footer">
+  <?php if ($aff): ?><p><?= e(t('aff.footer')) ?> <a href="disclosure.php"><?= e(t('aff.learn_more')) ?></a></p><?php endif; ?>
+  <nav><?php foreach (footer_links() as $href => $label): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach; ?></nav>
+  <p class="muted">© <?= date('Y') ?> <?= e(site_setting_safe('legal_name') ?: brand()) ?></p>
+</footer>
+<?php }
+
+/** Footer links (legal pages are added in Phase 4). */
+function footer_links(): array {
+    $links = ['disclosure.php' => t('footer.disclosure')];
+    foreach (['privacy.php' => 'footer.privacy', 'terms.php' => 'footer.terms'] as $f => $k) if (is_file(APP_ROOT . '/' . $f)) $links[$f] = t($k);
+    return $links;
+}
+function site_setting_safe(string $k): string { try { return site_setting($k); } catch (Throwable $t) { return ''; } }
+
+/** Information pages (disclosure, privacy, terms): full menu when logged in, plain card otherwise. */
+function info_head(string $title): void {
+    $u = null; try { $u = current_user(); } catch (Throwable $t) {}
+    if ($u) { page_head($title, $u, ''); echo '<section class="glass prose">'; }
+    else { html_open($title, 'auth-page'); echo '<div class="glass auth-card wide prose"><p><a href="index.php">' . e(t('common.back_to_site')) . '</a></p>'; }
+    $GLOBALS['__info_logged'] = (bool)$u;
+}
+function info_foot(): void {
+    if (!empty($GLOBALS['__info_logged'])) { echo '</section>'; page_foot(); }
+    else { echo '</div>'; html_close(); }
+}
+
+/** Sub-menu of the site owner's area. */
+function super_nav(string $active): void {
+    $items = ['superadmin.php' => 'super.nav_settings', 'superadmin_affiliate.php' => 'super.nav_affiliate', 'superadmin_products.php' => 'super.nav_products'];
+    foreach (['superadmin_users.php' => 'super.nav_users', 'superadmin_email.php' => 'super.nav_email', 'superadmin_groups.php' => 'super.nav_groups', 'superadmin_reports.php' => 'super.nav_reports'] as $f => $k)
+        if (is_file(APP_ROOT . '/' . $f)) $items[$f] = $k;
+    echo '<nav class="subnav">';
+    foreach ($items as $href => $key) echo '<a href="' . $href . '" class="' . ($href === $active ? 'active' : '') . '">' . e(t($key)) . '</a>';
+    echo '</nav>';
 }
 
 /** Simple centred pages (installer, migrations). */

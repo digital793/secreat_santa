@@ -12,6 +12,7 @@ function site_setting_defs(): array {
         'support_email'   => ['type' => 'email', 'max' => 190, 'required' => false, 'default' => ''],
         'legal_name'      => ['type' => 'text',  'max' => 120, 'required' => false, 'default' => ''],
         'default_theme'   => ['type' => 'select', 'options' => ['aurora'], 'required' => true, 'default' => 'aurora'],
+        'default_country' => ['type' => 'select', 'options' => array_keys(COUNTRIES), 'required' => true, 'default' => 'IN'],
     ];
 }
 
@@ -68,6 +69,14 @@ function brand_html(): string {
 function email_from_name(): string {
     $n = clean_text(site_setting('email_from_name'), 60);
     return $n !== '' ? $n : brand();
+}
+
+/** Save one setting and record the change in settings_log (no-op if unchanged). */
+function set_setting_logged(string $k, string $v, int $userId): void {
+    $old = setting($k);
+    if ($old === $v || ($old === null && $v === '')) return;
+    set_setting($k, $v);
+    db()->prepare('INSERT INTO settings_log (k, old_value, new_value, user_id) VALUES (?, ?, ?, ?)')->execute([$k, $old, $v, $userId]);
 }
 
 /**

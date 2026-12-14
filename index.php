@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (($_POST['action'] ?? '') === 'register') {
         $mode = 'register';
         $name = clean_text($_POST['name'] ?? '', 100);
+        $country = country_code($_POST['country'] ?? '') ?: null;
         if (!$regOpen) $error = t('auth.err_reg_closed');
         elseif (mb_strlen($name) < 2) $error = t('auth.err_name');
         elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = t('auth.err_email');
@@ -24,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st = db()->prepare('SELECT id FROM users WHERE email = ?'); $st->execute([$email]);
             if ($st->fetch()) $error = t('auth.err_exists');
             else {
-                db()->prepare('INSERT INTO users (name,email,password_hash) VALUES (?,?,?)')
-                    ->execute([$name, $email, password_hash($pw, PASSWORD_DEFAULT)]);
+                db()->prepare('INSERT INTO users (name,email,country,password_hash) VALUES (?,?,?,?)')
+                    ->execute([$name, $email, isset(COUNTRIES[$country]) ? $country : null, password_hash($pw, PASSWORD_DEFAULT)]);
                 session_regenerate_id(true);
                 $_SESSION['uid'] = (int)db()->lastInsertId();
                 flash(t('auth.welcome', ['name' => $name]));
@@ -64,6 +65,7 @@ html_open(t($mode === 'register' ? 'auth.page_join' : 'auth.page_login'), 'auth-
       <?php if ($mode === 'register'): ?>
         <?php if (!$regOpen): ?><div class="alert err"><?= e(t('auth.reg_closed_banner')) ?></div><?php endif; ?>
         <label><?= e(t('auth.name')) ?><input name="name" required maxlength="100" value="<?= e($_POST['name'] ?? '') ?>" autocomplete="name"></label>
+        <label><?= e(t('auth.country')) ?><select name="country" autocomplete="country"><?= country_options(country_code($_POST['country'] ?? '') ?: (country_code(site_setting('default_country')) ?: 'IN')) ?></select></label>
       <?php endif; ?>
       <label><?= e(t('auth.email')) ?><input type="email" name="email" required placeholder="you@<?= e($dom ?: 'company.com') ?>" value="<?= e($_POST['email'] ?? '') ?>" autocomplete="email"
         <?php if ($dom): ?>pattern="[^@\s]+@<?= e(preg_quote($dom, '/')) ?>" title="<?= e(t('auth.email_title', ['domain' => $dom])) ?>"<?php endif; ?>>

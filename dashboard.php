@@ -15,6 +15,10 @@ $giftDate   = setting('gift_date');
 $revealDate = setting('reveal_date');
 $revealed   = is_revealed();
 $isAdmin = !empty($me['is_admin']);
+// Until groups arrive (Phase 3), gifts are bought for the site's default country; your own list uses your shopping country.
+$giftCountry = country_code(site_setting('default_country')) ?: 'IN';
+$giftCurrency = country_currency($giftCountry);
+$myCurrency = country_currency(user_country($me));
 
 $st = db()->prepare('SELECT a.receiver_id, u.name FROM assignments a JOIN users u ON u.id = a.receiver_id WHERE a.giver_id = ?');
 $st->execute([$me['id']]);
@@ -80,7 +84,7 @@ page_head('Dashboard', $me, 'dash');
       <h3><?= $revealed ? e($assign['name']) . "'s" : 'Their' ?> Wishlist</h3>
       <?php if (!$rl): ?><p class="muted">No wishes added yet. Check back later!</p>
       <?php else: ?><div class="pgrid compact">
-        <?php foreach ($rl as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], false, false, (int)$w['priority']); ?>
+        <?php foreach ($rl as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], false, false, (int)$w['priority'], buy_link($idx[$w['product_id']], $giftCountry), $giftCurrency); ?>
       </div><?php endif; ?>
     <?php endif; ?>
   </section>
@@ -90,7 +94,7 @@ page_head('Dashboard', $me, 'dash');
     <?php if (!$myList): ?>
       <div class="empty"><div class="empty-ic"><?= icon('bag') ?></div><p>Your wishlist is empty. Visit the Wish Store and tap ♡ on things you love!</p></div>
     <?php else: ?><div class="pgrid compact">
-      <?php foreach ($myList as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], true, true, (int)$w['priority']); ?>
+      <?php foreach ($myList as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], true, true, (int)$w['priority'], null, $myCurrency); ?>
     </div><?php endif; ?>
   </section>
 </div>
@@ -109,7 +113,7 @@ page_head('Dashboard', $me, 'dash');
         <?php if ($isAdmin || $u['id'] == $me['id']):
             $ul = wishlist_of((int)$u['id']); ?>
           <?php if ($ul): ?><div class="pgrid compact">
-            <?php foreach ($ul as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], false, false, (int)$w['priority']); ?>
+            <?php foreach ($ul as $w) if (isset($idx[$w['product_id']])) echo product_card($idx[$w['product_id']], false, false, (int)$w['priority'], $u['id'] == $me['id'] ? null : buy_link($idx[$w['product_id']], $giftCountry), $giftCurrency); ?>
           </div><?php else: ?><p class="muted small">No wishes yet.</p><?php endif; ?>
         <?php else: ?><p class="muted small"><?= icon('lock','inline') ?> Only the admin can see other people's wishlists.</p><?php endif; ?>
       </details>

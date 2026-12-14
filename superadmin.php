@@ -20,6 +20,7 @@ page_head(t('super.title'), $me, 'super');
 ?>
 <section class="welcome"><h1><?= icon('sparkle') ?> <span class="grad"><?= e(t('super.heading')) ?></span></h1>
   <p class="muted"><?= e(t('super.intro')) ?></p></section>
+<?php super_nav('superadmin.php'); ?>
 
 <?php if ($errors): ?><div class="alert err" role="alert"><?php foreach ($errors as $er) echo '<div>' . e(t($er)) . '</div>'; ?></div><?php endif; ?>
 
@@ -40,6 +41,9 @@ page_head(t('super.title'), $me, 'super');
     </div>
     <label><?= e(t('super.theme')) ?>
       <select name="default_theme"><option value="aurora" selected><?= e(t('super.theme_aurora')) ?></option></select></label>
+    <label><?= e(t('super.default_country')) ?>
+      <select name="default_country"><?= country_options($val('default_country')) ?></select>
+      <small class="hint"><?= e(t('super.default_country_hint')) ?></small></label>
   </section>
 
   <section class="glass">

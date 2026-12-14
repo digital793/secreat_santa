@@ -61,3 +61,25 @@ h2 .h-ic{width:1em;height:1em;color:var(--muted);margin-inline-end:.35rem;vertic
 .brand-text{color:var(--red);white-space:nowrap}   /* the header logo is all accent colour, as before */
 .brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#ffffff12;border:1px solid var(--line);color:var(--red)}
 .brand-mark .ic{width:18px;height:18px}
+
+/* textarea matches inputs */
+textarea{width:100%;font:inherit;color:var(--txt);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:.8rem 1rem;outline:none;resize:vertical;margin-block-start:.35rem}
+textarea:focus{border-color:var(--cyan);box-shadow:var(--focus-ring)}
+select[multiple]{padding:.4rem}
+
+/* Buy button and affiliate label on product cards */
+.buy-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-block-start:var(--s-2);flex-wrap:wrap}
+.btn.buy{background:var(--grad-primary);padding:.4rem .7rem;font-size:.75rem;border-radius:var(--r-sm);flex:1 1 auto;min-width:0}
+.btn.buy span{overflow:hidden;text-overflow:ellipsis}
+.aff-label{font-size:.62rem;color:var(--muted);text-decoration:underline dotted;white-space:nowrap}
+
+/* page footer */
+.site-footer{position:relative;z-index:var(--z-content);max-width:1200px;margin:0 auto;padding:var(--s-4) var(--s-3) var(--s-5);text-align:center;font-size:.8rem;color:var(--muted);display:grid;gap:var(--s-2)}
+.site-footer nav{display:flex;gap:var(--s-3);justify-content:center;flex-wrap:wrap}
+.site-footer a{color:var(--muted)}
+.auth-page .site-footer{padding-block-start:0}
+
+/* long text pages (disclosure, privacy, terms) */
+.prose{max-width:760px;margin-inline:auto;line-height:1.6}
+.prose h1{margin-block-end:var(--s-3)}.prose h2{margin-block:var(--s-4) var(--s-2)}.prose p,.prose ul{margin-block-end:var(--s-3)}
+.prose ul{padding-inline-start:1.2rem}

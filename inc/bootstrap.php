@@ -19,6 +19,7 @@ $CONFIG = require $cfgFile;
 if (is_file(APP_ROOT . '/vendor/autoload.php')) require APP_ROOT . '/vendor/autoload.php';
 require __DIR__ . '/i18n.php';
 require __DIR__ . '/site.php';
+require __DIR__ . '/countries.php';
 
 // Turn database problems into a readable message instead of a blank "HTTP 500".
 set_exception_handler(function (Throwable $t) {

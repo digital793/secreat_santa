@@ -91,8 +91,17 @@ Test every change on a copy before the live site:
 - White text on buttons meets WCAG AA contrast; glass cards have a dark tint so text stays readable over the aurora.
 - With the device's *reduce motion* setting on, snowfall, the moving aurora and looping animations stop. Snowfall also uses fewer flakes on small or low-memory phones and pauses in background tabs.
 
+## Shop links and affiliate programs (Phase 1)
+- **Products live in the database** (migration 003 copied the old catalogue). Manage them under **Site → Products & links**: edit, hide, choose where a product is offered, add products, and save shop links per country (plus an optional *worldwide* link).
+- **No prices are shown**, only price ranges (*Under ₹500*, *₹500–2,000*, *₹2,000+*, or the same ranges in the viewer's currency). Shops such as Amazon forbid showing prices that aren't kept up to date.
+- **Which link a Buy button uses** for a product: the saved link for the gift country → the saved worldwide link → a **placeholder** (a search for the product on that country's Amazon store) → no button. Until groups arrive (Phase 3) the gift country is the site's *Default country* (Site settings).
+- **Placeholders for programs you haven't joined:** under **Site → Affiliate programs** there is a tracking-ID box for every Amazon store and a box for a link-conversion service (Skimlinks / Sovrn). Leave them empty until you join; fill one in and every matching link (saved or placeholder) starts earning. Links from other programs (Flipkart, Cuelinks/EarnKaro, Awin, CJ, Impact, Rakuten) are pasted on the product page with that program chosen.
+- **Disclosure is automatic:** "Affiliate link" appears next to Buy buttons that can earn, the footer sentence appears once any link can earn, and `disclosure.php` adds Amazon's required sentence once an Amazon ID is set. Add any wording other programs require on the Affiliate programs page.
+- **Clicks** go through `go.php`, which only redirects to saved links or placeholders (never to an address from the request) and logs the click with a daily-changing visitor code, no user id; clicks older than 90 days are deleted. Counts appear per product and per link.
+- Buy buttons show on other people's wishlists (your giftee's), not in your own store. Affiliate links are never put in emails.
+
 ## Customising
-- Products and categories: `inc/catalog.php` (moves into the database in Phase 1). Keep product ids stable once people have wishlisted them.
+- Products: **Site → Products & links**. Categories (names, colours, icons): `inc/catalog.php`. Product photos: `assets/products/<id>.jpg`.
 - Colours and animations: `assets/css/tokens.css`.
 - If someone joins or is removed after the draw, the admin panel warns you. Click **Re-draw**.
 
